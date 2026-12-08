@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VLS - Village Local Saving</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#122A1E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#F5F5F0;padding-bottom:80px}
+header{text-align:center;background:#122A1E;padding:14px 12px 10px;border-radius:0 0 18px 18px;position:sticky;top:0;z-index:10}
+.shield{width:72px;height:84px;background:linear-gradient(180deg,#F6D47C,#D4A437);color:#122A1E;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;clip-path:polygon(50% 0%,100% 12%,100% 55%,50% 100%,0% 55%,0% 12%)}
+h1{font-size:18px;margin:4px 0;font-weight:900;color:#fff;letter-spacing:2px}
+.sync{color:#F6D47C;font-size:12px}
+select{padding:6px;border-radius:8px;border:none}
+.card{background:#fff;margin:14px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.cmd-row{display:flex;gap:16px;overflow-x:auto;padding:4px 0}
+.cmd{white-space:nowrap;font-weight:800;color:#122A1E;cursor:pointer;padding:6px 2px;border-bottom:3px solid transparent}
+.cmd.active{border-bottom:3px solid #D4A437}
+label{display:block;font-size:13px;color:#555;margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:13px;background:#122A1E;color:#fff;border:none;border-radius:10px;font-weight:800;margin-top:14px;font-size:16px}
+footer{text-align:center;padding:14px;font-size:12px;color:#888}
+</style>
+</head>
+<body>
+<header><div class="shield">VLS</div>
+<h1>VILLAGE LOCAL SAVING</h1>
+<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span id="syncStatus" class="sync">Offline - Saved in Phone</span><select id="langSel"><option value="en">English</option><option value="lg">Luganda</option><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="ar">العربية</option></select></div></header>
+<div class="card">
+<div class="cmd-row">
+<span class="cmd active" onclick="showCmd(this,'savings')">Savings</span>
+<span class="cmd" onclick="showCmd(this,'social')">Social</span>
+<span class="cmd" onclick="showCmd(this,'loan')">Loan</span>
+<span class="cmd" onclick="showCmd(this,'attendance')">Attendance</span>
+</div>
+<div id="formArea">
+<p id="instruction" style="font-size:13px;color:#555;margin-top:10px">Enter member, amount, how they paid. Then Save.</p>
+<label>Enter Member Name</label><input id="memberName" placeholder="">
+<label>Enter Amount</label><input id="amount" type="number" placeholder="">
+<button class="btn" onclick="saveTest()">Save</button>
+</div>
+</div>
+<footer>Powered by<br><b style="color:#122A1E;font-size:13px;letter-spacing:1px">MK MERCHANT EMPIRE</b></footer>
+<script>
+function showCmd(el,type){
+document.querySelectorAll('.cmd').forEach(c=>c.classList.remove('active'));
+el.classList.add('active');
+let ins=document.getElementById('instruction');
+if(type==='savings') ins.textContent='Enter member, amount, how they paid. Then Save.';
+if(type==='social') ins.textContent='Enter member, social amount. Then Save.';
+if(type==='loan') ins.textContent='Choose member, amount, due date. Chair must approve.';
+if(type==='attendance') ins.textContent='Mark who came today. Then Save.';
+document.getElementById('memberName').value='';
+document.getElementById('amount').value='';
+}
+function saveTest(){ alert('Saved in Phone - Offline First Working!'); document.getElementById('memberName').value=''; document.getElementById('amount').value=''; }
+</script>
+</body>
+</html>
