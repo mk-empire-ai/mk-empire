@@ -4,59 +4,118 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VLS - Village Local Saving</title>
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#122A1E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#F5F5F0;padding-bottom:80px}
+body{background:#F5F5F0;padding-bottom:90px}
 header{text-align:center;background:#122A1E;padding:14px 12px 10px;border-radius:0 0 18px 18px;position:sticky;top:0;z-index:10}
 .shield{width:72px;height:84px;background:linear-gradient(180deg,#F6D47C,#D4A437);color:#122A1E;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;clip-path:polygon(50% 0%,100% 12%,100% 55%,50% 100%,0% 55%,0% 12%)}
 h1{font-size:18px;margin:4px 0;font-weight:900;color:#fff;letter-spacing:2px}
 .sync{color:#F6D47C;font-size:12px}
-select{padding:6px;border-radius:8px;border:none}
+select,input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
 .card{background:#fff;margin:14px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.cmd-row{display:flex;gap:16px;overflow-x:auto;padding:4px 0}
-.cmd{white-space:nowrap;font-weight:800;color:#122A1E;cursor:pointer;padding:6px 2px;border-bottom:3px solid transparent}
-.cmd.active{border-bottom:3px solid #D4A437}
-label{display:block;font-size:13px;color:#555;margin:12px 0 4px}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
-.btn{width:100%;padding:13px;background:#122A1E;color:#fff;border:none;border-radius:10px;font-weight:800;margin-top:14px;font-size:16px}
-footer{text-align:center;padding:14px;font-size:12px;color:#888}
+label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4px}
+.hint{font-size:12px;color:#888;margin:2px 0 4px}
+.btn{width:100%;padding:13px;background:#122A1E;color:#fff;border:none;border-radius:10px;font-weight:800;margin-top:14px;font-size:16px;cursor:pointer}
+.btn-red{background:#B42318}.btn-gold{background:#D4A437;color:#122A1E}.btn-outline{background:#fff;color:#122A1E;border:1px solid #122A1E}
+.page{display:none}.page.active{display:block}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #ddd;z-index:20}
+.bottom-nav button{flex:1;padding:12px 4px;border:none;background:#fff;font-weight:800;font-size:13px;color:#122A1E;cursor:pointer}
+.bottom-nav button.active{color:#D4A437;border-top:3px solid #D4A437}
+.member-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.member-pic{width:48px;height:48px;border-radius:50%;background:#122A1E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;overflow:hidden;flex-shrink:0}
+.member-pic img{width:100%;height:100%;object-fit:cover}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:44px}.eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:18px;background:none;border:none}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kpi div{background:#F5F5F0;border-radius:10px;padding:12px}.kpi b{font-size:18px}
 </style>
 </head>
 <body>
-<header><div class="shield">VLS</div>
-<h1>VILLAGE LOCAL SAVING</h1>
-<div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center"><span id="syncStatus" class="sync">Offline - Saved in Phone</span><select id="langSel"><option value="en">English</option><option value="lg">Luganda</option><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="ar">العربية</option></select></div></header>
-<div class="card">
-<div class="cmd-row">
-<span class="cmd active" onclick="showCmd(this,'savings')">Savings</span>
-<span class="cmd" onclick="showCmd(this,'social')">Social</span>
-<span class="cmd" onclick="showCmd(this,'loan')">Loan</span>
-<span class="cmd" onclick="showCmd(this,'attendance')">Attendance</span>
-</div>
-<div id="formArea">
-<p id="instruction" style="font-size:13px;color:#555;margin-top:10px">Enter member, amount, how they paid. Then Save.</p>
-<label>Enter Member Name</label><input id="memberName" placeholder="">
-<label>Enter Amount</label><input id="amount" type="number" placeholder="">
-<button class="btn" onclick="saveTest()">Save</button>
-</div>
+<header><div class="shield">VLS</div><h1>VILLAGE LOCAL SAVING</h1><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="syncStatus" class="sync">Offline - Saved in Phone</span><select id="langSel" style="width:auto"><option value="en">English</option><option value="lg">Luganda</option><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="ar">العربية</option></select></div></header>
+
+<div id="page-login" class="page active"><div class="card">
+<label>Phone Number</label><p class="hint">Enter phone number used for VLS</p><input id="loginPhone" type="tel">
+<label>Your Name</label><p class="hint">Enter your full name</p><input id="loginName">
+<label>Role</label><p class="hint">Choose your role in the group</p><select id="loginRole"><option>Member</option><option>Chair</option><option>Secretary</option><option>Treasurer</option></select>
+<label>Password</label><p class="hint">Enter your VLS password</p><div class="pass-wrap"><input id="loginPass" type="password"><button class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
+<button class="btn" onclick="doLogin()">Enter VLS</button></div></div>
+
+<div id="page-group" class="page"><div class="card">
+<label>Select Group</label><p class="hint">Choose your group from the list - Type to filter</p>
+<input id="groupFilter" oninput="filterGroups()">
+<select id="groupSelect" size="5" style="height:130px;margin-top:8px"></select>
+<button class="btn" onclick="enterGroup()">Continue</button>
+<button class="btn btn-outline" onclick="showPage('page-login')">Back</button></div></div>
+
+<div id="page-dash" class="page"><div class="card">
+<h2 id="dashHello">Hello</h2><p id="dashGroup" style="color:#555;font-size:13px"></p>
+<div class="kpi"><div>Cash Confirm<br><b id="kpiHold">0</b></div><div>Total Saved<br><b id="kpiSaved">0</b></div><div>Social Box<br><b id="kpiSocial">0</b></div><div>Loans Out<br><b id="kpiLoans">0</b></div></div>
+<button class="btn btn-red" onclick="payMK()">Pay Subscription To MK - RED ROAD</button>
+<button class="btn btn-gold" onclick="downloadPDF()">Download PDF Report</button>
+<button class="btn btn-outline" onclick="showPage('page-group')">Change Group</button></div></div>
+
+<div id="page-members" class="page"><div class="card">
+<h3>Members List</h3><p class="hint">Tap a member to see their statement</p><div id="membersList"></div>
+<button class="btn" onclick="showPage('page-addmember')">+ Add Member</button></div></div>
+
+<div id="page-addmember" class="page"><div class="card"><h3>Add Member</h3>
+<label>Member Name</label><p class="hint">Enter full name of member</p><input id="mName">
+<label>Member Phone</label><p class="hint">Enter phone number of member</p><input id="mPhone" type="tel">
+<label>Village / Location</label><p class="hint">Enter village where member lives</p><input id="mVillage">
+<label>Next of Kin Name</label><p class="hint">Enter full name of next of kin</p><input id="mNokName">
+<label>Next of Kin Phone</label><p class="hint">Enter phone number of next of kin</p><input id="mNokPhone" type="tel">
+<label>Member Password</label><p class="hint">Create a password for this member</p><div class="pass-wrap"><input id="mPass" type="password"><button class="eye" onclick="togglePass('mPass',this)">👁️</button></div>
+<label>Member Photo (Optional)</label><p class="hint">Take a photo, choose from gallery, or skip</p>
+<div style="display:flex;gap:8px"><button class="btn btn-outline" style="margin:0" onclick="document.getElementById('mPhoto').click()">📷 Take Photo / Gallery</button><button class="btn btn-outline" style="margin:0" onclick="skipPhoto()">Skip</button></div>
+<input id="mPhoto" type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(event)">
+<div id="photoPreview" style="margin-top:10px"></div>
+<button class="btn" onclick="addMember()">Save Member</button>
+<button class="btn btn-outline" onclick="showPage('page-members')">Back to Members</button></div></div>
+
+<div id="page-save" class="page"><div class="card"><h3>Save - Record Payment</h3>
+<label>Select Member</label><p class="hint">Choose member from list</p><select id="saveMember"></select>
+<label>Enter Amount</label><p class="hint">Enter amount saved</p><input id="saveAmount" type="number">
+<button class="btn" onclick="doSave('savings')">Savings - GREEN ROAD</button>
+<button class="btn btn-gold" onclick="doSave('social')">Social Fund</button>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
+
+<div id="page-report" class="page"><div class="card"><h3>Report</h3><p id="reportText" style="font-size:14px;line-height:1.6"></p>
+<button class="btn" onclick="downloadPDF()">Download PDF</button>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
+
+<div class="bottom-nav" id="bottomNav" style="display:none">
+<button onclick="navTo('page-dash',this)" class="active">Dashboard</button>
+<button onclick="navTo('page-members',this)">Members</button>
+<button onclick="navTo('page-save',this)">Save</button>
+<button onclick="navTo('page-report',this)">Report</button>
 </div>
 <footer>Powered by<br><b style="color:#122A1E;font-size:13px;letter-spacing:1px">MK MERCHANT EMPIRE</b></footer>
 <script>
-function showCmd(el,type){
-document.querySelectorAll('.cmd').forEach(c=>c.classList.remove('active'));
-el.classList.add('active');
-let ins=document.getElementById('instruction');
-if(type==='savings') ins.textContent='Enter member, amount, how they paid. Then Save.';
-if(type==='social') ins.textContent='Enter member, social amount. Then Save.';
-if(type==='loan') ins.textContent='Choose member, amount, due date. Chair must approve.';
-if(type==='attendance') ins.textContent='Mark who came today. Then Save.';
-document.getElementById('memberName').value='';
-document.getElementById('amount').value='';
-}
-<!--Fresh v2-->  
-function saveTest(){ alert('Saved in Phone - Offline First Working!'); document.getElementById('memberName').value=''; document.getElementById('amount').value=''; }
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_KEY = "YOUR-ANON-KEY";
+let members = JSON.parse(localStorage.getItem('vls_members')||'[]');
+let groups = JSON.parse(localStorage.getItem('vls_groups')||'[]');
+let savingsTotal = parseInt(localStorage.getItem('vls_saved')||'0');
+let currentPhoto = ""; let currentUser = null;
+function togglePass(id,btn){let i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁️':'🙈';}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id!=='page-login'&&id!=='page-group')document.getElementById('bottomNav').style.display='flex';else document.getElementById('bottomNav').style.display='none';}
+function navTo(id,btn){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showPage(id);if(id==='page-report')renderReport();}
+function doLogin(){let name=document.getElementById('loginName').value.trim();let phone=document.getElementById('loginPhone').value.trim();if(!name||!phone){alert('Please fill name and phone');return;}currentUser={name,phone,role:document.getElementById('loginRole').value};renderGroups();showPage('page-group');pullFromSupabase();}
+function renderGroups(){let s=document.getElementById('groupSelect');s.innerHTML='';if(groups.length===0){let o=document.createElement('option');o.text='No groups yet - Add member to create PAJUKOM VLS';s.add(o);return;}groups.forEach(g=>{let o=document.createElement('option');o.text=g+' - ACTIVE';s.add(o);});}
+function filterGroups(){let q=document.getElementById('groupFilter').value.toLowerCase();let s=document.getElementById('groupSelect');Array.from(s.options).forEach(o=>{o.style.display=o.text.toLowerCase().includes(q)?'':'none';});}
+function enterGroup(){let s=document.getElementById('groupSelect');let g=s.value||'PAJUKOM VLS';document.getElementById('dashHello').textContent='Hello '+currentUser.name;document.getElementById('dashGroup').textContent=g+' | '+(currentUser.role||'Member')+' | Cycle: 1 | ACTIVE';updateKPI();renderMembers();showPage('page-dash');}
+function updateKPI(){document.getElementById('kpiHold').textContent=savingsTotal.toLocaleString();document.getElementById('kpiSaved').textContent=savingsTotal.toLocaleString();}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=x=>{currentPhoto=x.target.result;document.getElementById('photoPreview').innerHTML='<img src="'+currentPhoto+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover">';};r.readAsDataURL(f);}
+function skipPhoto(){currentPhoto="";document.getElementById('photoPreview').innerHTML='<p class="hint">No photo - will use initials</p>';}
+function addMember(){let n=document.getElementById('mName').value.trim();let p=document.getElementById('mPhone').value.trim();if(!n||!p){alert('Please fill member name and phone');return;}members.push({name:n,phone:p,village:document.getElementById('mVillage').value,nokName:document.getElementById('mNokName').value,nokPhone:document.getElementById('mNokPhone').value,photo:currentPhoto,saved:0});localStorage.setItem('vls_members',JSON.stringify(members));if(!groups.includes('PAJUKOM VLS')){groups.push('PAJUKOM VLS');localStorage.setItem('vls_groups',JSON.stringify(groups));}pushToSupabase();renderMembers();alert('Member added: '+n);['mName','mPhone','mVillage','mNokName','mNokPhone','mPass'].forEach(id=>document.getElementById(id).value='');currentPhoto="";document.getElementById('photoPreview').innerHTML='';showPage('page-members');}
+function renderMembers(){let d=document.getElementById('membersList');let s=document.getElementById('saveMember');d.innerHTML='';s.innerHTML='';if(members.length===0){d.innerHTML='<p class="hint">No members yet. Add first member.</p>';return;}members.forEach(m=>{d.innerHTML+='<div class="member-row"><div class="member-pic">'+(m.photo?'<img src="'+m.photo+'">':m.name.charAt(0))+'</div><div><b>'+m.name+'</b><br><span style="font-size:12px;color:#666">'+m.phone+' | '+(m.village||'')+'</span></div><div style="margin-left:auto"><b>'+(m.saved||0).toLocaleString()+'</b></div></div>';let o=document.createElement('option');o.text=m.name+' - '+m.phone;s.add(o);});}
+function doSave(type){let amt=parseInt(document.getElementById('saveAmount').value||'0');if(!amt){alert('Enter amount');return;}savingsTotal+=amt;localStorage.setItem('vls_saved',savingsTotal);updateKPI();pushToSupabase();alert('Cash Confirm - Saved '+amt.toLocaleString()+' - '+type);document.getElementById('saveAmount').value='';}
+function payMK(){alert('Pay Subscription To MK - RED ROAD - 840,000 UGX - Cash Confirm via MTN MoMo / Airtel Money coming in Phase 3');}
+function renderReport(){document.getElementById('reportText').innerHTML='Group: PAJUKOM VLS<br>Total Members: '+members.length+'<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Date: '+new Date().toLocaleDateString();}
+function downloadPDF(){let w=window.open('','_blank');w.document.write('<h1>VILLAGE LOCAL SAVING - PAJUKOM VLS</h1><p>Member: '+(currentUser?currentUser.name:'')+'</p><p>Total Saved: '+savingsTotal.toLocaleString()+' UGX</p><p>Cash Confirm: '+savingsTotal.toLocaleString()+' UGX</p><p>Members: '+members.length+'</p><p>Date: '+new Date().toLocaleString()+'</p><br><br><p>Signature: _________________</p><p>Powered by MK MERCHANT EMPIRE</p>');w.document.close();w.print();}
+async function pullFromSupabase(){if(SUPABASE_URL.includes('YOUR-PROJECT')){document.getElementById('syncStatus').textContent='Offline - Saved in Phone';return;}try{let r=await fetch(SUPABASE_URL+'/rest/v1/members?select=*',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(r.ok){let data=await r.json();if(data&&data.length){members=data;localStorage.setItem('vls_members',JSON.stringify(members));renderMembers();document.getElementById('syncStatus').textContent='Online - Synced with Supabase';}}}catch(e){document.getElementById('syncStatus').textContent='Offline - Saved in Phone';}}
+async function pushToSupabase(){if(SUPABASE_URL.includes('YOUR-PROJECT'))return;try{await fetch(SUPABASE_URL+'/rest/v1/members',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify(members)});}catch(e){}}
+renderMembers();updateKPI();
 </script>
 </body>
 </html>
