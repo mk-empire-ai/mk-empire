@@ -12,7 +12,7 @@ header{text-align:center;background:#122A1E;padding:14px 12px 10px;border-radius
 .shield{width:72px;height:84px;background:linear-gradient(180deg,#F6D47C,#D4A437);color:#122A1E;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;clip-path:polygon(50% 0%,100% 12%,100% 55%,50% 100%,0% 55%,0% 12%)}
 h1{font-size:18px;margin:4px 0;font-weight:900;color:#fff;letter-spacing:2px}
 .sync{color:#F6D47C;font-size:12px}
-select,input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
+select,input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
 .card{background:#fff;margin:14px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4px}
 .hint{font-size:12px;color:#888;margin:2px 0 4px}
@@ -29,6 +29,8 @@ label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .kpi div{background:#F5F5F0;border-radius:10px;padding:12px}.kpi b{font-size:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -42,22 +44,42 @@ label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4
 <button class="btn" onclick="doLogin()">Enter VLS</button></div></div>
 
 <div id="page-group" class="page"><div class="card">
+<h3>Group Setup</h3>
 <label>Select Group</label><p class="hint">Choose your group from the list - Type to filter</p>
 <input id="groupFilter" oninput="filterGroups()" autocomplete="off">
 <select id="groupSelect" size="5" style="height:130px;margin-top:8px"></select>
 <button class="btn" onclick="enterGroup()">Continue</button>
+<button class="btn btn-gold" onclick="showPage('page-creategroup')">+ Create Group</button>
 <button class="btn btn-outline" onclick="showPage('page-login')">Back</button></div></div>
+
+<div id="page-creategroup" class="page"><div class="card"><h3>Create Group</h3>
+<label>Group Name</label><p class="hint">Enter name of new group</p><input id="newGroupName" autocomplete="off">
+<label>Group Location / Village</label><p class="hint">Enter village where group meets</p><input id="newGroupVillage" autocomplete="off">
+<label>Meeting Day</label><p class="hint">Choose meeting day</p><select id="newGroupDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+<button class="btn" onclick="createGroup()">Create Group</button>
+<button class="btn btn-outline" onclick="showPage('page-group')">Back</button></div></div>
 
 <div id="page-dash" class="page"><div class="card">
 <h2 id="dashHello">Hello</h2><p id="dashGroup" style="color:#555;font-size:13px"></p>
 <div class="kpi"><div>Cash Confirm<br><b id="kpiHold">0</b></div><div>Total Saved<br><b id="kpiSaved">0</b></div><div>Social Box<br><b id="kpiSocial">0</b></div><div>Loans Out<br><b id="kpiLoans">0</b></div></div>
 <button class="btn btn-red" onclick="payMK()">Pay Subscription To MK - RED ROAD</button>
+<div class="grid2">
+<button class="btn" onclick="showPage('page-members')">Members List</button>
+<button class="btn" onclick="showPage('page-addmember')">+ Add Member</button>
+<button class="btn btn-gold" onclick="showPage('page-save')">Save</button>
+<button class="btn btn-gold" onclick="showPage('page-loans')">Loans</button>
+<button class="btn" onclick="showPage('page-announce')">Announcement Board</button>
+<button class="btn" onclick="showPage('page-shareout')">Share-Out</button>
+<button class="btn" onclick="showPage('page-cashconfirm')">Cash Confirm Check</button>
+<button class="btn" onclick="showPage('page-report')">Report / Defaulters</button>
+</div>
 <button class="btn btn-gold" onclick="downloadPDF()">Download PDF Report</button>
 <button class="btn btn-outline" onclick="showPage('page-group')">Change Group</button></div></div>
 
 <div id="page-members" class="page"><div class="card">
 <h3>Members List</h3><p class="hint">Tap a member to see their statement</p><div id="membersList"></div>
-<button class="btn" onclick="showPage('page-addmember')">+ Add Member</button></div></div>
+<button class="btn" onclick="showPage('page-addmember')">+ Add Member</button>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back to Dashboard</button></div></div>
 
 <div id="page-addmember" class="page"><div class="card"><h3>Add Member</h3>
 <div class="two"><div><label>First Name</label><p class="hint">Enter first name of member</p><input id="mFirst" autocomplete="off"></div><div><label>Surname</label><p class="hint">Enter surname of member</p><input id="mSurname" autocomplete="off"></div></div>
@@ -71,22 +93,47 @@ label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4
 <input id="mPhoto" type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(event)">
 <div id="photoPreview" style="margin-top:10px"></div>
 <button class="btn" onclick="addMember()">Save Member</button>
-<button class="btn btn-outline" onclick="showPage('page-members')">Back to Members</button></div></div>
+<button class="btn btn-outline" onclick="showPage('page-members')">Back to Members List</button></div></div>
 
 <div id="page-save" class="page"><div class="card"><h3>Save - Record Payment</h3>
 <label>Select Member</label><p class="hint">Choose member from list</p><select id="saveMember"></select>
 <label>Enter Amount</label><p class="hint">Enter amount saved</p><input id="saveAmount" type="number" autocomplete="off">
 <button class="btn" onclick="doSave('savings')">Savings - GREEN ROAD</button>
 <button class="btn btn-gold" onclick="doSave('social')">Social Fund</button>
+<button class="btn" onclick="showPage('page-members')">Members List</button>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
+
+<div id="page-loans" class="page"><div class="card"><h3>Loans</h3>
+<label>Select Member</label><p class="hint">Choose member for loan</p><select id="loanMember"></select>
+<label>Loan Amount</label><p class="hint">Enter loan amount</p><input id="loanAmount" type="number" autocomplete="off">
+<button class="btn" onclick="doLoan()">Give Loan - Cash Confirm</button>
+<p id="loanList" class="hint" style="margin-top:10px"></p>
+<button class="btn" onclick="showPage('page-members')">Members List</button>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
+
+<div id="page-announce" class="page"><div class="card"><h3>Announcement Board</h3>
+<label>Announcement</label><p class="hint">Type announcement for group</p><textarea id="annText" rows="3" autocomplete="off"></textarea>
+<button class="btn" onclick="postAnnounce()">Post Announcement</button>
+<div id="annList" style="margin-top:12px"></div>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
+
+<div id="page-shareout" class="page"><div class="card"><h3>Share-Out</h3><p class="hint">Total saved shared by members</p><p id="shareText" style="font-size:14px;line-height:1.6"></p>
+<button class="btn btn-gold" onclick="calcShare()">Calculate Share-Out</button>
+<button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
+
+<div id="page-cashconfirm" class="page"><div class="card"><h3>Cash Confirm Check</h3><p class="hint">Leader confirms cash received matches records</p><p id="cashConfirmText" style="font-size:14px;line-height:1.6"></p>
+<button class="btn" onclick="confirmCash()">Cash Confirm - I Received This Cash</button>
 <button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
 
 <div id="page-report" class="page"><div class="card"><h3>Report</h3><p id="reportText" style="font-size:14px;line-height:1.6"></p>
+<h3 style="margin-top:14px">Defaulters / Top Savers</h3><p id="defaulterText" class="hint"></p>
 <button class="btn" onclick="downloadPDF()">Download PDF</button>
+<button class="btn" onclick="showPage('page-members')">Members List</button>
 <button class="btn btn-outline" onclick="showPage('page-dash')">Back</button></div></div>
 
 <div class="bottom-nav" id="bottomNav" style="display:none">
 <button onclick="navTo('page-dash',this)" class="active">Dashboard</button>
-<button onclick="navTo('page-members',this)">Members</button>
+<button onclick="navTo('page-members',this)">Members List</button>
 <button onclick="navTo('page-save',this)">Save</button>
 <button onclick="navTo('page-report',this)">Report</button>
 </div>
@@ -97,26 +144,36 @@ const SUPABASE_KEY = "YOUR-ANON-KEY";
 let members = JSON.parse(localStorage.getItem('vls_members')||'[]');
 let groups = JSON.parse(localStorage.getItem('vls_groups')||'[]');
 let savingsTotal = parseInt(localStorage.getItem('vls_saved')||'0');
+let loansTotal = parseInt(localStorage.getItem('vls_loans')||'0');
+let anns = JSON.parse(localStorage.getItem('vls_anns')||'[]');
 let currentPhoto = ""; let currentUser = null;
 function togglePass(id,btn){let i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁️':'🙈';}
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id!=='page-login'&&id!=='page-group')document.getElementById('bottomNav').style.display='flex';else document.getElementById('bottomNav').style.display='none';}
-function navTo(id,btn){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showPage(id);if(id==='page-report')renderReport();}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id!=='page-login'&&id!=='page-group'&&id!=='page-creategroup')document.getElementById('bottomNav').style.display='flex';else document.getElementById('bottomNav').style.display='none';if(id==='page-report')renderReport();if(id==='page-cashconfirm')renderCashConfirm();if(id==='page-shareout')calcShare();if(id==='page-loans')renderLoans();if(id==='page-announce')renderAnns();}
+function navTo(id,btn){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showPage(id);}
 function doLogin(){let first=document.getElementById('loginFirst').value.trim();let surname=document.getElementById('loginSurname').value.trim();let phone=document.getElementById('loginPhone').value.trim();if(!first||!surname||!phone){alert('Please fill first name, surname and phone');return;}currentUser={name:first+' '+surname,first,surname,phone,role:document.getElementById('loginRole').value};renderGroups();showPage('page-group');pullFromSupabase();}
 function renderGroups(){let s=document.getElementById('groupSelect');s.innerHTML='';if(groups.length===0){let o=document.createElement('option');o.text='No groups yet - Add member to create PAJUKOM VLS';s.add(o);return;}groups.forEach(g=>{let o=document.createElement('option');o.text=g+' - ACTIVE';s.add(o);});}
 function filterGroups(){let q=document.getElementById('groupFilter').value.toLowerCase();let s=document.getElementById('groupSelect');Array.from(s.options).forEach(o=>{o.style.display=o.text.toLowerCase().includes(q)?'':'none';});}
+function createGroup(){let n=document.getElementById('newGroupName').value.trim();if(!n){alert('Enter group name');return;}if(!groups.includes(n)){groups.push(n);localStorage.setItem('vls_groups',JSON.stringify(groups));}renderGroups();alert('Group created: '+n);showPage('page-group');}
 function enterGroup(){let s=document.getElementById('groupSelect');let g=s.value||'PAJUKOM VLS';document.getElementById('dashHello').textContent='Hello '+currentUser.first;document.getElementById('dashGroup').textContent=g+' | '+(currentUser.role||'Member')+' | Cycle: 1 | ACTIVE';updateKPI();renderMembers();showPage('page-dash');}
-function updateKPI(){document.getElementById('kpiHold').textContent=savingsTotal.toLocaleString();document.getElementById('kpiSaved').textContent=savingsTotal.toLocaleString();}
+function updateKPI(){document.getElementById('kpiHold').textContent=savingsTotal.toLocaleString();document.getElementById('kpiSaved').textContent=savingsTotal.toLocaleString();document.getElementById('kpiLoans').textContent=loansTotal.toLocaleString();}
 function previewPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=x=>{currentPhoto=x.target.result;document.getElementById('photoPreview').innerHTML='<img src="'+currentPhoto+'" style="width:90px;height:90px;border-radius:50%;object-fit:cover">';};r.readAsDataURL(f);}
 function skipPhoto(){currentPhoto="";document.getElementById('photoPreview').innerHTML='<p class="hint">No photo - will use initials</p>';}
 function addMember(){let first=document.getElementById('mFirst').value.trim();let surname=document.getElementById('mSurname').value.trim();let p=document.getElementById('mPhone').value.trim();if(!first||!surname||!p){alert('Please fill first name, surname and phone');return;}let full=first+' '+surname;let nokFirst=document.getElementById('mNokFirst').value.trim();let nokSurname=document.getElementById('mNokSurname').value.trim();members.push({name:full,first,surname,phone:p,village:document.getElementById('mVillage').value,nokName:(nokFirst+' '+nokSurname).trim(),nokFirst,nokSurname,nokPhone:document.getElementById('mNokPhone').value,photo:currentPhoto,saved:0});localStorage.setItem('vls_members',JSON.stringify(members));if(!groups.includes('PAJUKOM VLS')){groups.push('PAJUKOM VLS');localStorage.setItem('vls_groups',JSON.stringify(groups));}pushToSupabase();renderMembers();alert('Member added: '+full);['mFirst','mSurname','mPhone','mVillage','mNokFirst','mNokSurname','mNokPhone','mPass'].forEach(id=>document.getElementById(id).value='');currentPhoto="";document.getElementById('photoPreview').innerHTML='';showPage('page-members');}
-function renderMembers(){let d=document.getElementById('membersList');let s=document.getElementById('saveMember');d.innerHTML='';s.innerHTML='';if(members.length===0){d.innerHTML='<p class="hint">No members yet. Add first member.</p>';return;}members.forEach(m=>{d.innerHTML+='<div class="member-row"><div class="member-pic">'+(m.photo?'<img src="'+m.photo+'">':m.name.charAt(0))+'</div><div><b>'+m.name+'</b><br><span style="font-size:12px;color:#666">'+m.phone+' | '+(m.village||'')+'</span></div><div style="margin-left:auto"><b>'+(m.saved||0).toLocaleString()+'</b></div></div>';let o=document.createElement('option');o.text=m.name+' - '+m.phone;s.add(o);});}
+function renderMembers(){let d=document.getElementById('membersList');let s=document.getElementById('saveMember');let l=document.getElementById('loanMember');d.innerHTML='';s.innerHTML='';l.innerHTML='';if(members.length===0){d.innerHTML='<p class="hint">No members yet. Add first member.</p>';return;}members.forEach(m=>{d.innerHTML+='<div class="member-row"><div class="member-pic">'+(m.photo?'<img src="'+m.photo+'">':m.name.charAt(0))+'</div><div><b>'+m.name+'</b><br><span style="font-size:12px;color:#666">'+m.phone+' | '+(m.village||'')+'</span></div><div style="margin-left:auto"><b>'+(m.saved||0).toLocaleString()+'</b></div></div>';let o=document.createElement('option');o.text=m.name+' - '+m.phone;s.add(o);let o2=document.createElement('option');o2.text=m.name+' - '+m.phone;l.add(o2);});}
 function doSave(type){let amt=parseInt(document.getElementById('saveAmount').value||'0');if(!amt){alert('Enter amount');return;}savingsTotal+=amt;localStorage.setItem('vls_saved',savingsTotal);updateKPI();pushToSupabase();alert('Cash Confirm - Saved '+amt.toLocaleString()+' - '+type);document.getElementById('saveAmount').value='';}
+function doLoan(){let amt=parseInt(document.getElementById('loanAmount').value||'0');if(!amt){alert('Enter loan amount');return;}loansTotal+=amt;localStorage.setItem('vls_loans',loansTotal);updateKPI();renderLoans();alert('Cash Confirm - Loan given '+amt.toLocaleString());document.getElementById('loanAmount').value='';}
+function renderLoans(){document.getElementById('loanList').textContent='Total Loans Out: '+loansTotal.toLocaleString()+' UGX';}
+function postAnnounce(){let t=document.getElementById('annText').value.trim();if(!t){alert('Type announcement');return;}anns.unshift(t);localStorage.setItem('vls_anns',JSON.stringify(anns));document.getElementById('annText').value='';renderAnns();}
+function renderAnns(){let d=document.getElementById('annList');d.innerHTML=anns.length?anns.map(a=>'<div style="padding:10px;border-bottom:1px solid #eee">'+a+'</div>').join(''):'<p class="hint">No announcements yet.</p>';}
+function calcShare(){let per=members.length?Math.floor(savingsTotal/members.length):0;document.getElementById('shareText').innerHTML='Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Members: '+members.length+'<br>Each Member Share: '+per.toLocaleString()+' UGX';}
+function renderCashConfirm(){document.getElementById('cashConfirmText').innerHTML='Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Leader must confirm cash in hand matches this amount.';}
+function confirmCash(){alert('Cash Confirm - Confirmed: '+savingsTotal.toLocaleString()+' UGX received');}
 function payMK(){alert('Pay Subscription To MK - RED ROAD - 840,000 UGX - Cash Confirm via MTN MoMo / Airtel Money coming in Phase 3');}
-function renderReport(){document.getElementById('reportText').innerHTML='Group: PAJUKOM VLS<br>Total Members: '+members.length+'<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Date: '+new Date().toLocaleDateString();}
+function renderReport(){document.getElementById('reportText').innerHTML='Group: PAJUKOM VLS<br>Total Members: '+members.length+'<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Loans Out: '+loansTotal.toLocaleString()+' UGX<br>Date: '+new Date().toLocaleDateString();let sorted=[...members].sort((a,b)=>(b.saved||0)-(a.saved||0));document.getElementById('defaulterText').innerHTML=sorted.length?'Top Saver: '+(sorted[0].name)+' - '+(sorted[0].saved||0).toLocaleString()+' | Lowest: '+(sorted[sorted.length-1].name):'No members yet';}
 function downloadPDF(){let w=window.open('','_blank');w.document.write('<h1>VILLAGE LOCAL SAVING - PAJUKOM VLS</h1><p>Member: '+(currentUser?currentUser.name:'')+'</p><p>Total Saved: '+savingsTotal.toLocaleString()+' UGX</p><p>Cash Confirm: '+savingsTotal.toLocaleString()+' UGX</p><p>Members: '+members.length+'</p><p>Date: '+new Date().toLocaleString()+'</p><br><br><p>Signature: _________________</p><p>Powered by MK MERCHANT EMPIRE</p>');w.document.close();w.print();}
 async function pullFromSupabase(){if(SUPABASE_URL.includes('YOUR-PROJECT')){document.getElementById('syncStatus').textContent='Offline - Saved in Phone';return;}try{let r=await fetch(SUPABASE_URL+'/rest/v1/members?select=*',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY}});if(r.ok){let data=await r.json();if(data&&data.length){members=data;localStorage.setItem('vls_members',JSON.stringify(members));renderMembers();document.getElementById('syncStatus').textContent='Online - Synced with Supabase';}}}catch(e){document.getElementById('syncStatus').textContent='Offline - Saved in Phone';}}
 async function pushToSupabase(){if(SUPABASE_URL.includes('YOUR-PROJECT'))return;try{await fetch(SUPABASE_URL+'/rest/v1/members',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify(members)});}catch(e){}}
-renderMembers();updateKPI();
+renderMembers();updateKPI();renderAnns();
 </script>
 </body>
 </html>
