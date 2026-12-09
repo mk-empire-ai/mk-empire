@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VLS - Village Local Saving</title>
-<meta name="theme-color" content="#122A1E">
+<meta name="theme-color" content="#FFFEF5">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#F5F5F0;padding-bottom:90px}
-header{text-align:center;background:#122A1E;padding:14px 12px 10px;border-radius:0 0 18px 18px;position:sticky;top:0;z-index:10}
-.shield{width:72px;height:84px;background:linear-gradient(180deg,#F6D47C,#D4A437);color:#122A1E;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;clip-path:polygon(50% 0%,100% 12%,100% 55%,50% 100%,0% 55%,0% 12%)}
-h1{font-size:18px;margin:4px 0;font-weight:900;color:#fff;letter-spacing:2px}
-.sync{color:#F6D47C;font-size:12px}
+header{text-align:center;background:#FFFEF5;padding:14px 12px 10px;border-bottom:1px solid #ddd;position:sticky;top:0;z-index:10}
+
+h1{font-size:18px;margin:4px 0;font-weight:900;color:#000;letter-spacing:1px}
+.sync{color:#B42318;font-size:12px;font-weight:700}
 select,input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff}
 .card{background:#fff;margin:14px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4px}
+label{display:block;font-size:13px;font-weight:700;color:#000;margin:14px 0 4px}
 .hint{font-size:12px;color:#888;margin:2px 0 4px}
 .btn{width:100%;padding:13px;background:#122A1E;color:#fff;border:none;border-radius:10px;font-weight:800;margin-top:14px;font-size:16px;cursor:pointer}
 .btn-red{background:#B42318}.btn-gold{background:#D4A437;color:#122A1E}.btn-outline{background:#fff;color:#122A1E;border:1px solid #122A1E}
@@ -31,17 +31,18 @@ label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2 .btn{margin-top:10px}
+footer{text-align:center;padding:16px;font-size:12px;color:#666}
 </style>
 </head>
 <body>
-<header><div class="shield">VLS</div><h1>VILLAGE LOCAL SAVING</h1><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="syncStatus" class="sync">Offline - Saved in Phone</span><select id="langSel" style="width:auto"><option value="en">English</option><option value="lg">Luganda</option><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="ar">العربية</option></select></div></header>
+<header><svg width="62" height="72" viewBox="0 0 62 72" style="margin:0 auto;display:block"><path d="M31 2 L56 9 L56 34 C56 54 46 66 31 70 C16 66 6 54 6 34 L6 9 Z" fill="#FFFEF5" stroke="#C9A227" stroke-width="5"/><path d="M31 8 L51 13 L51 34 C51 49 43 58 31 61 C19 58 11 49 11 34 L11 13 Z" fill="none" stroke="#E5C35A" stroke-width="1"/><text x="31" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#1A2AA0" font-family="Arial">VLS</text></svg><h1>VILLAGE LOCAL SAVING</h1><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="syncStatus" class="sync">Offline - Saved in Phone</span><select id="langSel" style="width:auto" onchange="changeLang(this.value)"><option value="en">English</option><option value="lg">Luganda</option><option value="fr">Français</option><option value="sw">Kiswahili</option><option value="ar">العربية</option></select></div></header>
 
 <div id="page-login" class="page active"><div class="card">
-<label>Phone Number</label><p class="hint">Enter phone number used for VLS</p><input id="loginPhone" type="tel" autocomplete="off" autocapitalize="off" spellcheck="false">
-<div class="two"><div><label>First Name</label><p class="hint">Enter your first name</p><input id="loginFirst" autocomplete="off"></div><div><label>Surname</label><p class="hint">Enter your surname</p><input id="loginSurname" autocomplete="off"></div></div>
-<label>Role</label><p class="hint">Choose your role in the group</p><select id="loginRole"><option>Member</option><option>Chair</option><option>Secretary</option><option>Treasurer</option></select>
-<label>Password</label><p class="hint">Enter your VLS password</p><div class="pass-wrap"><input id="loginPass" type="password" autocomplete="new-password"><button class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
-<button class="btn" onclick="doLogin()">Enter VLS</button></div></div>
+<label id="lblPhone">Phone Number</label><p class="hint">Enter phone number used for VLS</p><input id="loginPhone" type="tel" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="two"><div><label id="lblFirst">First Name</label><p class="hint">Enter your first name</p><input id="loginFirst" autocomplete="off"></div><div><label id="lblSurname">Surname</label><p class="hint">Enter your surname</p><input id="loginSurname" autocomplete="off"></div></div>
+<label id="lblRole">Role</label><p class="hint">Choose your role in the group</p><select id="loginRole"><option>Member</option><option>Chair</option><option>Secretary</option><option>Treasurer</option></select>
+<label id="lblPass">Password</label><p class="hint">Enter your VLS password</p><div class="pass-wrap"><input id="loginPass" type="password" autocomplete="new-password"><button class="eye" onclick="togglePass('loginPass',this)">👁️</button></div>
+<button class="btn" id="btnEnter" onclick="doLogin()">Enter VLS</button></div></div>
 
 <div id="page-group" class="page"><div class="card">
 <h3>Group Setup</h3>
@@ -137,7 +138,7 @@ label{display:block;font-size:13px;font-weight:700;color:#122A1E;margin:14px 0 4
 <button onclick="navTo('page-save',this)">Save</button>
 <button onclick="navTo('page-report',this)">Report</button>
 </div>
-<footer>Powered by<br><b style="color:#122A1E;font-size:13px;letter-spacing:1px">MK MERCHANT EMPIRE</b></footer>
+<footer>Powered by<br><b style="color:#000;font-size:13px;letter-spacing:1px">MK MERCHANT EMPIRE</b></footer>
 <script>
 const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
 const SUPABASE_KEY = "YOUR-ANON-KEY";
@@ -147,6 +148,7 @@ let savingsTotal = parseInt(localStorage.getItem('vls_saved')||'0');
 let loansTotal = parseInt(localStorage.getItem('vls_loans')||'0');
 let anns = JSON.parse(localStorage.getItem('vls_anns')||'[]');
 let currentPhoto = ""; let currentUser = null;
+function changeLang(l){document.documentElement.dir = l==='ar' ? 'rtl' : 'ltr'; document.body.style.textAlign = l==='ar' ? 'right' : 'left';let t={lg:{phone:"Namba ya Simu",first:"Erinnya Lyokubanza",surname:"Erinnya Lyomumaka",role:"Omulimu",pass:"Pasiwadi",enter:"Yingira VLS"},fr:{phone:"Numéro de téléphone",first:"Prénom",surname:"Nom de famille",role:"Rôle",pass:"Mot de passe",enter:"Entrer VLS"},sw:{phone:"Namba ya Simu",first:"Jina la Kwanza",surname:"Jina la Familia",role:"Wajibu",pass:"Nenosiri",enter:"Ingia VLS"},ar:{phone:"رقم الهاتف",first:"الاسم الأول",surname:"اسم العائلة",role:"الدور",pass:"كلمة المرور",enter:"ادخل VLS"},en:{phone:"Phone Number",first:"First Name",surname:"Surname",role:"Role",pass:"Password",enter:"Enter VLS"}};let d=t[l]||t.en;document.getElementById('lblPhone').textContent=d.phone;document.getElementById('lblFirst').textContent=d.first;document.getElementById('lblSurname').textContent=d.surname;document.getElementById('lblRole').textContent=d.role;document.getElementById('lblPass').textContent=d.pass;document.getElementById('btnEnter').textContent=d.enter;}
 function togglePass(id,btn){let i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁️':'🙈';}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);if(id!=='page-login'&&id!=='page-group'&&id!=='page-creategroup')document.getElementById('bottomNav').style.display='flex';else document.getElementById('bottomNav').style.display='none';if(id==='page-report')renderReport();if(id==='page-cashconfirm')renderCashConfirm();if(id==='page-shareout')calcShare();if(id==='page-loans')renderLoans();if(id==='page-announce')renderAnns();}
 function navTo(id,btn){document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showPage(id);}
@@ -166,7 +168,7 @@ function renderLoans(){document.getElementById('loanList').textContent='Total Lo
 function postAnnounce(){let t=document.getElementById('annText').value.trim();if(!t){alert('Type announcement');return;}anns.unshift(t);localStorage.setItem('vls_anns',JSON.stringify(anns));document.getElementById('annText').value='';renderAnns();}
 function renderAnns(){let d=document.getElementById('annList');d.innerHTML=anns.length?anns.map(a=>'<div style="padding:10px;border-bottom:1px solid #eee">'+a+'</div>').join(''):'<p class="hint">No announcements yet.</p>';}
 function calcShare(){let per=members.length?Math.floor(savingsTotal/members.length):0;document.getElementById('shareText').innerHTML='Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Members: '+members.length+'<br>Each Member Share: '+per.toLocaleString()+' UGX';}
-function renderCashConfirm(){document.getElementById('cashConfirmText').innerHTML='Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Leader must confirm cash in hand matches this amount.';}
+function renderCashConfirm(){document.getElementById('cashConfirmText').innerHTML='Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Leader must confirm cash received matches this amount.';}
 function confirmCash(){alert('Cash Confirm - Confirmed: '+savingsTotal.toLocaleString()+' UGX received');}
 function payMK(){alert('Pay Subscription To MK - RED ROAD - 840,000 UGX - Cash Confirm via MTN MoMo / Airtel Money coming in Phase 3');}
 function renderReport(){document.getElementById('reportText').innerHTML='Group: PAJUKOM VLS<br>Total Members: '+members.length+'<br>Total Saved: '+savingsTotal.toLocaleString()+' UGX<br>Cash Confirm: '+savingsTotal.toLocaleString()+' UGX<br>Loans Out: '+loansTotal.toLocaleString()+' UGX<br>Date: '+new Date().toLocaleDateString();let sorted=[...members].sort((a,b)=>(b.saved||0)-(a.saved||0));document.getElementById('defaulterText').innerHTML=sorted.length?'Top Saver: '+(sorted[0].name)+' - '+(sorted[0].saved||0).toLocaleString()+' | Lowest: '+(sorted[sorted.length-1].name):'No members yet';}
