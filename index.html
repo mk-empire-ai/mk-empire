@@ -48,7 +48,7 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 
 <div id="lock">
 <div class="lock-box">
-<h1>🛡️ VLS</h1>
+<h1><img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" style="width:40px;height:40px;vertical-align:middle"> VLS</h1>
 <p>Village Local Savings & Loan<br>Chair Board<br>Enter password to continue</p>
 <input id="passInput" type="password" placeholder="" style="text-align:center;font-size:18px;letter-spacing:2px">
 <button onclick="unlock()">Unlock App</button>
@@ -161,6 +161,25 @@ function resetPassword(){
     let newPass = prompt('Enter NEW password:');
     if(newPass && newPass.length >= 4){
       localStorage.setItem('vls_password', newPass);
+function lockApp(){
+  sessionStorage.removeItem('vls_unlocked');
+  document.getElementById('lock').style.display='flex';
+  document.getElementById('passInput').value='';
+}
+function resetPassword(){
+  let code = prompt('Enter Master Reset Code:');
+  if(code === 'VLS-RESET-2026'){
+    let newPass = prompt('Enter NEW password:');
+    if(newPass && newPass.length >= 4){
+      localStorage.setItem('vls_password', newPass);
+      APP_PASSWORD = newPass;
+      alert('Password changed! Use new password now.');
+      location.reload();
+    }
+  } else {
+    alert('Wrong reset code! Ask Super Admin.');
+  }
+}
       alert('Password changed! Use new password now.');
     }
   } else {
