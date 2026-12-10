@@ -1,0 +1,11 @@
+{
+  "name": "VLS - Village Local Savings",
+  "short_name": "VLS",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0b6e4f",
+  "theme_color": "#0b6e4f",
+  "icons": [
+    {"src": "https://cdn-icons-png.flaticon.com/512/1323/1323905.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
