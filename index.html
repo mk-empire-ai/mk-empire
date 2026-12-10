@@ -52,6 +52,7 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 <p>Village Local Savings & Loan<br>Chair Board<br>Enter password to continue</p>
 <input id="passInput" type="password" placeholder="" style="text-align:center;font-size:18px;letter-spacing:2px">
 <button onclick="unlock()">Unlock App</button>
+<button onclick="resetPassword()" style="background:#666;margin-top:8px">Forgot Password? Reset</button>
 <p id="passError" style="color:red;display:none">Wrong password! Try again.</p>
 </div>
 </div>
@@ -76,8 +77,10 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 
 <div id="page-add" class="card">
 <h2>Register New Member</h2>
-<label>Full Name</label>
-<input id="name" placeholder="">
+<label>First Name</label>
+<input id="firstName" placeholder="">
+<label>Surname</label>
+<input id="surname" placeholder="">
 <label>Phone Number</label>
 <input id="phone" placeholder="" type="tel">
 <label>ID Type</label>
@@ -140,7 +143,7 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 </div>
 
 <script>
-const APP_PASSWORD = "VLS2026";
+let APP_PASSWORD = localStorage.getItem('vls_password') || "VLS2026";
 function unlock(){
   let p = document.getElementById('passInput').value;
   if(p === APP_PASSWORD){
@@ -152,6 +155,18 @@ function unlock(){
   }
 }
 function lockApp(){
+function resetPassword(){
+  let code = prompt('Enter Master Reset Code:');
+  if(code === 'VLS-RESET-2026'){
+    let newPass = prompt('Enter NEW password:');
+    if(newPass && newPass.length >= 4){
+      localStorage.setItem('vls_password', newPass);
+      alert('Password changed! Use new password now.');
+    }
+  } else {
+    alert('Wrong reset code! Ask Super Admin.');
+  }
+}
   sessionStorage.removeItem('vls_unlocked');
   document.getElementById('lock').style.display='flex';
   document.getElementById('passInput').value='';
@@ -195,7 +210,9 @@ function uploadPhoto(e){
   let r=new FileReader(); r.onload=()=>{ photoData=r.result; let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); }; r.readAsDataURL(e.target.files[0]);
 }
 function saveMember(){
-  let name=document.getElementById('name').value.trim();
+let firstName=document.getElementById('firstName').value.trim();
+let surname=document.getElementById('surname').value.trim();
+let name = firstName + ' ' + surname;
   let phone=document.getElementById('phone').value.trim();
   let idType=document.getElementById('idType').value;
   let nin=document.getElementById('nin').value.trim();
@@ -205,7 +222,9 @@ function saveMember(){
   members.push({name,phone,idType,nin,kin,photo:photoData,savings:0,loan:0,loanInterest:0,loanTotal:0,dueDate:'',date:new Date().toLocaleDateString(),history:[]});
   localStorage.setItem('vls_members',JSON.stringify(members));
   alert('Saved: '+name);
-  ['name','phone','nin','kin'].forEach(id=>document.getElementById(id).value='');
+ let firstName=document.getElementById('firstName').value.trim();
+let surname=document.getElementById('surname').value.trim();
+let name = firstName + ' ' + surname;
   photoData=''; document.getElementById('preview').classList.add('hidden');
   render(); showTab('list');
 }
