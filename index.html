@@ -91,10 +91,11 @@ footer{text-align:center;padding:16px;font-size:12px;color:#666}
 <label>Member Password</label><p class="hint">Create a password for this member</p><div class="pass-wrap"><input id="mPass" type="password" autocomplete="new-password"><button class="eye" onclick="togglePass('mPass',this)">👁️</button></div>
 <label>Member Photo (Optional)</label><p class="hint">Take a photo, choose from gallery, or skip</p>
 <div style="display:flex;gap:8px"><button class="btn btn-outline" style="margin:0" onclick="document.getElementById('memberPhotoInput').setAttribute('capture','environment');document.getElementById('memberPhotoInput').click()"">📷 <button onclick="document.getElementById('memberPhotoCamera').click()">📷 Take Photo</button>
-<button onclick="document.getElementById('memberPhotoGallery').click()">🖼️ Gallery</button></button><button class="btn btn-outline" style="margin:0" onclick="skipPhoto()">Skip</button></div>
+<button onclick="document.getElementById('mphoto').click()">🖼️ Gallery</button></button><button class="btn btn-outline" style="margin:0" onclick="skipPhoto()">Skip</button></div>
 <input id="mPhoto" type="file" accept="image/*" capture="environment" style="display:none" onchange="previewPhoto(event)">
 <div id="photoPreview" style="margin-top:10px"></div>
 <button class="btn" onclick="addMember()">Save Member</button>
+<button class="btn btn-secondary" onclick="document.getElementById('mPhoto'):removeAttribute('capture');document.getElementById('mPhoto').click()">🖼️ Gallery</button>
 <button class="btn btn-outline" onclick="showPage('page-members')">Back to Members List</button></div></div>
 
 <div id="page-save" class="page"><div class="card"><h3>Save - Record Payment</h3>
