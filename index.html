@@ -38,11 +38,14 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 .tabs{display:flex;gap:8px;margin-top:12px}
 .tabs button{background:#ddd;color:#333}
 .tabs button.active{background:#0b6e4f;color:white}
-#lock{position:fixed;inset:0;background:#0b6e4f;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.lock-box{background:white;width:100%;max-width:360px;padding:22px;border-radius:16px;text-align:center}
+#lock{position:fixed;inset:0;background:#0b6e4f url('bg.jpg') center/cover no-repeat;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-box{background:rgba(255,255,255,0.96);width:100%;max-width:360px;padding:22px;border-radius:16px;text-align:center}
 .lock-box h1{color:#0b6e4f;margin:0;font-size:22px}
 .lock-box p{color:#666;font-size:13px}
 .loan-box{background:#fff3e0;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}
+.banner{margin-top:12px;border-radius:14px;overflow:hidden;position:relative}
+.banner img{width:100%;height:150px;object-fit:cover;display:block}
+.banner-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent, rgba(0,0,0,0.75));color:white;padding:20px 12px 10px;font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
@@ -61,6 +64,7 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 <p>Save Together • Grow Together • Borrow Together</p>
 <button onclick="lockApp()" style="background:#084d36;width:auto;padding:7px 14px;font-size:12px;margin-top:8px">🔒 Lock App</button>
 </div>
+<div class="banner"><img src="group.jpg"><div class="banner-text">Save Together • Grow Together • Borrow Together<br><span style="font-size:11px;font-weight:normal">Our Village, Our Savings, Our Future</span></div></div>
 <div class="card stats">
 <div class="stat"><b id="totalMembers">0</b><span>Members</span></div>
 <div class="stat"><b id="totalSavings">0</b><span>Total Savings</span></div>
