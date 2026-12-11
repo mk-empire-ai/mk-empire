@@ -1,7 +1,7 @@
 {
-  "name": "Village Link Saver - VLS",
+  "name": "Village Local Savings - VLS",
   "short_name": "VLS",
-  "description": "Village Local Savings & Loan - Save Together, Grow Together",
+  "description": "Village Local Savings - Save Together, Grow Together",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b6e4f",
