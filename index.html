@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VLS - Chair Board</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23FFD700' stroke='%23B8860B' d='M50 5L10 22v26c0 23 16 44 40 50 24-6 40-27 40-50V22z'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%238B4513' font-weight='bold'>S</text></svg>">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#0b6e4f">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
@@ -45,44 +46,36 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 </style>
 </head>
 <body>
-
 <div id="lock">
 <div class="lock-box">
-<h1><svg width="40" height="40" viewBox="0 0 24 24" style="vertical-align:middle"><path fill="#FFD700" stroke="#B8860B" stroke-width="0.5" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><text x="12" y="16" font-size="10" text-anchor="middle" fill="#8B4513" font-weight="bold">S</text></svg> VLS</h1>
+<h1><img src="icon.png" style="width:60px;height:60px;border-radius:12px;vertical-align:middle"><br>VLS</h1>
 <p>Village Local Savings & Loan<br>Chair Board<br>Enter password to continue</p>
-<input id="passInput" type="password" placeholder="" style="text-align:center;font-size:18px;letter-spacing:2px">
+<input id="passInput" type="password" style="text-align:center;font-size:18px;letter-spacing:2px">
 <button onclick="unlock()">Unlock App</button>
 <button onclick="resetPassword()" style="background:#666;margin-top:8px">Forgot Password? Reset</button>
 <p id="passError" style="color:red;display:none">Wrong password! Try again.</p>
 </div>
 </div>
-
 <div class="header">
-<h1><svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:middle"><path fill="#FFD700" stroke="#B8860B" stroke-width="0.5" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><text x="12" y="16" font-size="10" text-anchor="middle" fill="#8B4513" font-weight="bold">S</text></svg> VLS - Chair Board</h1>
+<h1><img src="icon.png" style="width:32px;height:32px;border-radius:8px;vertical-align:middle"> VLS - Chair Board</h1>
 <p>Save Together • Grow Together • Borrow Together</p>
 <button onclick="lockApp()" style="background:#084d36;width:auto;padding:7px 14px;font-size:12px;margin-top:8px">🔒 Lock App</button>
 </div>
-
 <div class="card stats">
 <div class="stat"><b id="totalMembers">0</b><span>Members</span></div>
 <div class="stat"><b id="totalSavings">0</b><span>Total Savings</span></div>
 <div class="stat"><b id="totalLoans">0</b><span>Active Loans</span></div>
 </div>
-
 <div class="tabs">
 <button id="tabAdd" class="active" onclick="showTab('add')">+ Add Member</button>
 <button id="tabList" onclick="showTab('list')">Members</button>
 <button id="tabMoney" onclick="showTab('money')">Savings / Loan</button>
 </div>
-
 <div id="page-add" class="card">
 <h2>Register New Member</h2>
-<label>First Name</label>
-<input id="firstName" placeholder="">
-<label>Surname</label>
-<input id="surname" placeholder="">
-<label>Phone Number</label>
-<input id="phone" placeholder="" type="tel">
+<label>First Name</label><input id="firstName">
+<label>Surname</label><input id="surname">
+<label>Phone Number</label><input id="phone" type="tel">
 <label>ID Type</label>
 <select id="idType" onchange="toggleNIN()">
 <option value="NIN">NIN - National ID</option>
@@ -91,17 +84,10 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 <option value="Voter ID">Voter ID / Village ID</option>
 <option value="None">No ID Yet</option>
 </select>
-<div id="ninBox">
-<label id="ninLabel">NIN Number</label>
-<input id="nin" placeholder="">
-</div>
-<label>Next of Kin</label>
-<input id="kin" placeholder="">
+<div id="ninBox"><label id="ninLabel">NIN Number</label><input id="nin"></div>
+<label>Next of Kin</label><input id="kin">
 <label>Member Photo - Camera</label>
-<div class="row">
-<button type="button" class="blue" onclick="startCamera()">📷 Open Camera</button>
-<button type="button" class="gray" onclick="stopCamera()">Stop</button>
-</div>
+<div class="row"><button type="button" class="blue" onclick="startCamera()">📷 Open Camera</button><button type="button" class="gray" onclick="stopCamera()">Stop</button></div>
 <video id="video" autoplay playsinline class="hidden"></video>
 <button type="button" class="blue hidden" id="snapBtn" onclick="takePhoto()">📸 Take Photo</button>
 <img id="preview" class="hidden">
@@ -109,39 +95,22 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 <small style="color:#666">Or choose photo from gallery above.</small>
 <button onclick="saveMember()">✅ Save Member</button>
 </div>
-
 <div id="page-list" class="card hidden">
-<h2>All Members</h2>
-<input id="search" placeholder="" oninput="render()">
-<div id="list"></div>
+<h2>All Members</h2><input id="search" oninput="render()"><div id="list"></div>
 <button class="red" onclick="clearAll()">Delete All Data</button>
 </div>
-
 <div id="page-money" class="card hidden">
 <h2>Savings & Loan</h2>
-<label>Select Member</label>
-<select id="memberSelect"></select>
-<label>Amount (UGX)</label>
-<input id="amount" type="number" placeholder="">
+<label>Select Member</label><select id="memberSelect"></select>
+<label>Amount (UGX)</label><input id="amount" type="number">
 <label>Interest Rate - Chair Chooses</label>
-<select id="interestRate">
-<option value="0">0% - No Interest</option>
-<option value="5" selected>5%</option>
-<option value="10">10%</option>
-<option value="15">15%</option>
-<option value="20">20%</option>
-</select>
-<label>Due Date</label>
-<input id="dueDate" type="date">
+<select id="interestRate"><option value="0">0% - No Interest</option><option value="5" selected>5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select>
+<label>Due Date</label><input id="dueDate" type="date">
 <div id="loanPreview" class="loan-box hidden"></div>
-<div class="row">
-<button onclick="addMoney('savings')">💰 Add Savings</button>
-<button class="blue" onclick="addMoney('loan')">💸 Give Loan</button>
-</div>
+<div class="row"><button onclick="addMoney('savings')">💰 Add Savings</button><button class="blue" onclick="addMoney('loan')">💸 Give Loan</button></div>
 <button class="gray" onclick="addMoney('repay')">✅ Repay Loan</button>
 <div id="moneyLog" style="margin-top:10px;font-size:13px"></div>
 </div>
-
 <script>
 let APP_PASSWORD = localStorage.getItem('vls_password') || "VLS2026";
 function unlock(){
@@ -169,16 +138,12 @@ function resetPassword(){
       alert('Password changed! Use new password now.');
       location.reload();
     }
-  } else {
-    alert('Wrong reset code! Ask Super Admin.');
-  }
+  } else { alert('Wrong reset code! Ask Super Admin.'); }
 }
 if(sessionStorage.getItem('vls_unlocked')==='yes'){ document.getElementById('lock').style.display='none'; }
 document.getElementById('passInput').addEventListener('keypress',function(e){ if(e.key==='Enter') unlock(); });
-
 let members = JSON.parse(localStorage.getItem('vls_members')||'[]');
-let photoData = '';
-let stream = null;
+let photoData = ''; let stream = null;
 function toggleNIN(){
   let t = document.getElementById('idType').value;
   document.getElementById('ninLabel').innerText = t + ' Number';
@@ -188,25 +153,20 @@ function showTab(t){
   ['add','list','money'].forEach(x=>{
     document.getElementById('page-'+x).classList.toggle('hidden', x!==t);
     document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active', x===t);
-  });
-  render();
+  }); render();
 }
 async function startCamera(){
   try{
     stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
-    let v=document.getElementById('video');
-    v.srcObject=stream; v.classList.remove('hidden');
+    let v=document.getElementById('video'); v.srcObject=stream; v.classList.remove('hidden');
     document.getElementById('snapBtn').classList.remove('hidden');
   }catch(e){ alert('Camera blocked. Allow camera permission or use Gallery.'); }
 }
 function stopCamera(){ if(stream){stream.getTracks().forEach(t=>t.stop());} document.getElementById('video').classList.add('hidden'); }
 function takePhoto(){
-  let v=document.getElementById('video');
-  let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
-  c.getContext('2d').drawImage(v,0,0);
-  photoData=c.toDataURL('image/jpeg',0.7);
-  let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden');
-  stopCamera();
+  let v=document.getElementById('video'); let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0); photoData=c.toDataURL('image/jpeg',0.7);
+  let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); stopCamera();
 }
 function uploadPhoto(e){
   let r=new FileReader(); r.onload=()=>{ photoData=r.result; let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); }; r.readAsDataURL(e.target.files[0]);
@@ -223,9 +183,7 @@ function saveMember(){
   if(idType!=='None' && !nin) return alert('Enter '+idType+' number');
   members.push({name,phone,idType,nin,kin,photo:photoData,savings:0,loan:0,loanInterest:0,loanTotal:0,dueDate:'',date:new Date().toLocaleDateString(),history:[]});
   localStorage.setItem('vls_members',JSON.stringify(members));
-  alert('Saved: '+name);
-  photoData=''; document.getElementById('preview').classList.add('hidden');
-  render(); showTab('list');
+  alert('Saved: '+name); photoData=''; document.getElementById('preview').classList.add('hidden'); render(); showTab('list');
 }
 function render(){
   let q=(document.getElementById('search')?.value||'').toLowerCase();
