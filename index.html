@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VLS - Chair Board</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23FFD700' stroke='%23B8860B' d='M50 5L10 22v26c0 23 16 44 40 50 24-6 40-27 40-50V22z'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='%238B4513' font-weight='bold'>S</text></svg>">
 <meta name="theme-color" content="#0b6e4f">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
@@ -48,7 +48,7 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 
 <div id="lock">
 <div class="lock-box">
-<h1><svg width="40" height="40" viewBox="0 0 24 24" style="vertical-align:middle"><path fill="#FFD700" stroke="#B8860B" stroke-width="0.5" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><text x="12" y="16" font-size="10" text-anchor="middle" fill="#8B4513" font-weight="bold">V</text></svg> VLS</h1>
+<h1><svg width="40" height="40" viewBox="0 0 24 24" style="vertical-align:middle"><path fill="#FFD700" stroke="#B8860B" stroke-width="0.5" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><text x="12" y="16" font-size="10" text-anchor="middle" fill="#8B4513" font-weight="bold">S</text></svg> VLS</h1>
 <p>Village Local Savings & Loan<br>Chair Board<br>Enter password to continue</p>
 <input id="passInput" type="password" placeholder="" style="text-align:center;font-size:18px;letter-spacing:2px">
 <button onclick="unlock()">Unlock App</button>
@@ -58,7 +58,7 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 </div>
 
 <div class="header">
-<h1>🛡️ VLS - Chair Board</h1>
+<h1><svg width="28" height="28" viewBox="0 0 24 24" style="vertical-align:middle"><path fill="#FFD700" stroke="#B8860B" stroke-width="0.5" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/><text x="12" y="16" font-size="10" text-anchor="middle" fill="#8B4513" font-weight="bold">S</text></svg> VLS - Chair Board</h1>
 <p>Save Together • Grow Together • Borrow Together</p>
 <button onclick="lockApp()" style="background:#084d36;width:auto;padding:7px 14px;font-size:12px;margin-top:8px">🔒 Lock App</button>
 </div>
@@ -155,13 +155,6 @@ function unlock(){
   }
 }
 function lockApp(){
-function resetPassword(){
-  let code = prompt('Enter Master Reset Code:');
-  if(code === 'VLS-RESET-2026'){
-    let newPass = prompt('Enter NEW password:');
-    if(newPass && newPass.length >= 4){
-      localStorage.setItem('vls_password', newPass);
-function lockApp(){
   sessionStorage.removeItem('vls_unlocked');
   document.getElementById('lock').style.display='flex';
   document.getElementById('passInput').value='';
@@ -179,16 +172,6 @@ function resetPassword(){
   } else {
     alert('Wrong reset code! Ask Super Admin.');
   }
-}
-      alert('Password changed! Use new password now.');
-    }
-  } else {
-    alert('Wrong reset code! Ask Super Admin.');
-  }
-}
-  sessionStorage.removeItem('vls_unlocked');
-  document.getElementById('lock').style.display='flex';
-  document.getElementById('passInput').value='';
 }
 if(sessionStorage.getItem('vls_unlocked')==='yes'){ document.getElementById('lock').style.display='none'; }
 document.getElementById('passInput').addEventListener('keypress',function(e){ if(e.key==='Enter') unlock(); });
@@ -229,21 +212,18 @@ function uploadPhoto(e){
   let r=new FileReader(); r.onload=()=>{ photoData=r.result; let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); }; r.readAsDataURL(e.target.files[0]);
 }
 function saveMember(){
-let firstName=document.getElementById('firstName').value.trim();
-let surname=document.getElementById('surname').value.trim();
-let name = firstName + ' ' + surname;
+  let firstName=document.getElementById('firstName').value.trim();
+  let surname=document.getElementById('surname').value.trim();
+  let name = firstName + ' ' + surname;
   let phone=document.getElementById('phone').value.trim();
   let idType=document.getElementById('idType').value;
   let nin=document.getElementById('nin').value.trim();
   let kin=document.getElementById('kin').value.trim();
-  if(!name) return alert('Enter full name');
+  if(!name.trim()) return alert('Enter full name');
   if(idType!=='None' && !nin) return alert('Enter '+idType+' number');
   members.push({name,phone,idType,nin,kin,photo:photoData,savings:0,loan:0,loanInterest:0,loanTotal:0,dueDate:'',date:new Date().toLocaleDateString(),history:[]});
   localStorage.setItem('vls_members',JSON.stringify(members));
   alert('Saved: '+name);
- let firstName=document.getElementById('firstName').value.trim();
-let surname=document.getElementById('surname').value.trim();
-let name = firstName + ' ' + surname;
   photoData=''; document.getElementById('preview').classList.add('hidden');
   render(); showTab('list');
 }
@@ -263,7 +243,6 @@ function render(){
   document.getElementById('totalSavings').innerText=ts.toLocaleString();
   document.getElementById('totalLoans').innerText=tl.toLocaleString();
 }
-// Live loan preview when amount or rate changes
 document.getElementById('amount').addEventListener('input', updateLoanPreview);
 document.getElementById('interestRate').addEventListener('change', updateLoanPreview);
 function updateLoanPreview(){
