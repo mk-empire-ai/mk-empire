@@ -35,7 +35,57 @@ video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;m
 <body>
 
 <!-- LOGIN -->
-<div id="lock"><div class="lock-box">
+<style>
+#lock{position:fixed;inset:0;background:linear-gradient(180deg,#0b6e4f 0%,#063d2c 55%,#02150f 100%);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lock-box{background:#fff;width:100%;max-width:380px;padding:28px 22px 18px;border-radius:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.lock-logo{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 20px rgba(11,110,79,.3);border:3px solid #e8f5e9}
+.lock-box h1{color:#0b6e4f;margin:8px 0 2px;font-size:30px;letter-spacing:3px}
+.lock-sub{color:#0b6e4f;font-weight:bold;font-size:13px;margin:0}
+.lock-desc{color:#666;font-size:12px;margin:6px 0 14px;line-height:1.5}
+.lock-box input,.lock-box select{border:1.5px solid #e0e0e0}
+.lock-box input:focus{border-color:#0b6e4f;outline:none}
+.footer-brand{margin-top:16px;text-align:center;color:white}
+.footer-brand b{font-size:13px;letter-spacing:.5px}
+.footer-brand span{display:block;font-size:11px;opacity:.75;margin-top:3px}
+.footer-ai{display:inline-block;margin-top:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:20px;font-size:11px;color:#fff}
+.lock-footer-inside{margin-top:14px;padding-top:12px;border-top:1px solid #eee;font-size:11px;color:#999}
+</style>
+
+<div id="lock">
+<div class="lock-box">
+<img id="shieldImg" src="icon.png" class="lock-logo">
+<h1>VLS</h1>
+<p class="lock-sub">Village Local Savings & Loan</p>
+<p class="lock-desc">Save Together • Grow Together • Borrow Together<br>Secure Login - Your password is private to you</p>
+
+<label style="text-align:left">I am a:</label>
+<select id="loginRole"><option value="member">Member</option><option value="leader">Group Leader</option><option value="ngo">NGO</option></select>
+<input id="loginPhone" placeholder="Phone Number" type="tel">
+<input id="loginPass" type="password" placeholder="Your OWN Password">
+<button onclick="doLogin()">Login</button>
+<button class="gray" onclick="showRegister()">Create New Account</button>
+<button class="blue" onclick="showRegister()">Forgot? Ask Your Leader / NGO to Reset</button>
+<p id="loginError" style="color:red;display:none;font-size:13px">Wrong password OR Not Yet Approved!</p>
+
+<div id="registerBox" class="hidden" style="text-align:left;margin-top:12px;border-top:1px solid #eee;padding-top:10px">
+<label>Full Name</label><input id="regName">
+<label>Phone</label><input id="regPhone" type="tel">
+<label>Role to Register</label><select id="regRole" onchange="toggleReg()"><option value="member">Member</option><option value="leader">Group Leader</option><option value="ngo">NGO</option><option value="group">Group (Non-Sponsored)</option></select>
+<div id="regGroupCodeBox"><label>Group Code / NGO Code</label><input id="regCode" placeholder="e.g. GRP-001 or NGO-KLA-001"></div>
+<label>Create YOUR Own Password (min 6)</label><input id="regPass" type="password">
+<button onclick="doRegister()">Submit For Approval</button>
+</div>
+
+<div class="lock-footer-inside">🔒 Secured • No Delete • Maker-Checker Protected<br>© 2026 Village Link Saver</div>
+</div>
+
+<!-- FOOTER - POWERED BY -->
+<div class="footer-brand">
+<b>Powered by MK Merchant Empire AI</b>
+<span>Building Smart Solutions for Communities</span>
+<div class="footer-ai">✨ MK MERCHANT EMPIRE • AI POWERED ✨</div>
+</div>
+</div>
 <img id="shieldImg" src="icon.png" style="width:60px;height:60px;border-radius:12px"><br>
 <h1 style="color:#0b6e4f;margin:5px 0">VLS</h1>
 <p style="color:#666;font-size:13px">Village Local Savings & Loan<br>Tap shield 5x for Admin</p>
@@ -227,5 +277,14 @@ function approveUser(i){ users[i].status='approved'; users[i].approvedBy=current
 function rejectUser(i){ let r=prompt('Reason?'); if(!r) return; users[i].status='rejected'; users[i].rejectReason=r; localStorage.setItem('vls_users',JSON.stringify(users)); renderApprovals(); }
 render();
 </script>
+<div style="text-align:center;padding:18px 10px 28px;color:#666;font-size:12px">
+<div style="background:#0b6e4f;color:white;padding:12px;border-radius:12px">
+<b>Powered by MK Merchant Empire AI</b><br>
+<span style="font-size:11px;opacity:.85">Building Smart Solutions for Communities • © 2026 VLS</span>
+</div>
+</div>
+
+</body>
+</html>
 </body>
 </html>
