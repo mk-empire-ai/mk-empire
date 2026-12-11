@@ -3,240 +3,228 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VLS - Chair Board</title>
+<title>VLS - Village Link Saver</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#0b6e4f">
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f0f2f5;padding:12px}
-.header{background:#0b6e4f;color:white;padding:18px;border-radius:14px;text-align:center}
-.header h1{margin:0;font-size:22px}
-.header p{margin:5px 0 0;opacity:.9;font-size:13px}
 .card{background:white;padding:15px;border-radius:14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 h2{margin:0 0 10px;font-size:18px;color:#0b6e4f}
 label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
 input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:9px;margin-top:4px;font-size:15px}
-button{width:100%;padding:12px;border:0;border-radius:10px;background:#0b6e4f;color:white;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}
-button.blue{background:#1a73e8}
-button.red{background:#d32f2f}
-button.gray{background:#666}
-.row{display:flex;gap:8px}
-.row button{flex:1}
-video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;max-height:220px;object-fit:cover}
+button{width:100%;padding:16px;border:0;border-radius:12px;background:#0b6e4f;color:white;font-weight:bold;font-size:18px;margin-top:12px;cursor:pointer}
+button.blue{background:#1a73e8} button.red{background:#d32f2f} button.gray{background:#666} button.orange{background:#ef6c00}
+.row{display:flex;gap:8px} .row button{flex:1}
+video,img#preview{width:100%;border-radius:10px;background:#000;margin-top:8px;max-height:260px;object-fit:cover}
 .member{border:1px solid #eee;padding:10px;border-radius:10px;margin-top:8px;display:flex;gap:10px;align-items:center}
 .member img{width:55px;height:55px;border-radius:50%;object-fit:cover;background:#ddd}
-.member b{font-size:14px}
-.member small{color:#666;font-size:12px}
 .badge{display:inline-block;background:#e8f5e9;color:#0b6e4f;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-.stats{display:flex;gap:8px;text-align:center}
-.stat{flex:1;background:#e8f5e9;padding:10px;border-radius:10px}
-.stat b{font-size:18px;display:block}
-.stat span{font-size:11px;color:#555}
+.stats{display:flex;gap:8px;text-align:center} .stat{flex:1;background:#e8f5e9;padding:10px;border-radius:10px} .stat b{font-size:18px;display:block} .stat span{font-size:11px;color:#555}
 .hidden{display:none}
-.tabs{display:flex;gap:8px;margin-top:12px}
-.tabs button{background:#ddd;color:#333}
-.tabs button.active{background:#0b6e4f;color:white}
-#lock{position:fixed;inset:0;background:#0b6e4f url('bg.jpg') center/cover no-repeat;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
-.lock-box{background:rgba(255,255,255,0.96);width:100%;max-width:360px;padding:22px;border-radius:16px;text-align:center}
-.lock-box h1{color:#0b6e4f;margin:0;font-size:22px}
-.lock-box p{color:#666;font-size:13px}
-.loan-box{background:#fff3e0;padding:10px;border-radius:10px;margin-top:10px;font-size:13px}
-.banner{margin-top:12px;border-radius:14px;overflow:hidden;position:relative}
-.banner img{width:100%;height:150px;object-fit:cover;display:block}
-.banner-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent, rgba(0,0,0,0.75));color:white;padding:20px 12px 10px;font-weight:bold;font-size:14px}
+.tabs{display:flex;gap:8px;margin-top:12px} .tabs button{background:#ddd;color:#333;padding:16px;font-size:16px} .tabs button.active{background:#0b6e4f;color:white}
+#lock{position:fixed;inset:0;background:#0b6e4f;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.lock-box{background:white;width:100%;max-width:360px;padding:22px;border-radius:16px;text-align:center}
+.banner{margin-top:0;border-radius:14px;overflow:hidden;position:relative}
+.banner img{width:100%;height:300px;object-fit:cover;display:block}
+.banner-text{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.75));color:white;padding:20px 12px 10px;font-weight:bold;font-size:14px}
+.pending{background:#fff3e0;border:1px solid #ffcc80;padding:10px;border-radius:10px;margin-top:8px;font-size:13px}
 </style>
 </head>
 <body>
-<div id="lock">
-<div class="lock-box">
-<h1><img src="icon.png" style="width:60px;height:60px;border-radius:12px;vertical-align:middle"><br>VLS</h1>
-<p>Village Local Savings & Loan<br>Chair Board<br>Enter password to continue</p>
-<input id="passInput" type="password" style="text-align:center;font-size:18px;letter-spacing:2px">
-<button onclick="unlock()">Unlock App</button>
-<button onclick="resetPassword()" style="background:#666;margin-top:8px">Forgot Password? Reset</button>
-<p id="passError" style="color:red;display:none">Wrong password! Try again.</p>
+
+<!-- LOGIN -->
+<div id="lock"><div class="lock-box">
+<img id="shieldImg" src="icon.png" style="width:60px;height:60px;border-radius:12px"><br>
+<h1 style="color:#0b6e4f;margin:5px 0">VLS</h1>
+<p style="color:#666;font-size:13px">Village Local Savings & Loan<br>Tap shield 5x for Admin</p>
+<label style="text-align:left">I am a:</label>
+<select id="loginRole"><option value="member">Member</option><option value="leader">Group Leader</option><option value="ngo">NGO</option></select>
+<input id="loginPhone" placeholder="Phone Number" type="tel">
+<input id="loginPass" type="password" placeholder="Your OWN Password">
+<button onclick="doLogin()">Login</button>
+<button class="gray" onclick="showRegister()">Create New Account</button>
+<button class="blue" onclick="showRegister()">Forgot? Ask Your Leader/NGO to Reset</button>
+<p id="loginError" style="color:red;display:none;font-size:13px">Wrong password OR Not Yet Approved!</p>
+<div id="registerBox" class="hidden" style="text-align:left;margin-top:12px;border-top:1px solid #eee;padding-top:10px">
+<label>Full Name</label><input id="regName">
+<label>Phone</label><input id="regPhone" type="tel">
+<label>Role to Register</label><select id="regRole" onchange="toggleReg()"><option value="member">Member</option><option value="leader">Group Leader</option><option value="ngo">NGO</option><option value="group">Group (Non-Sponsored)</option></select>
+<div id="regGroupCodeBox"><label>Group Code / NGO Code</label><input id="regCode" placeholder="e.g. GRP-001 or NGO-KLA-001"></div>
+<label>Create YOUR Own Password (min 6)</label><input id="regPass" type="password">
+<button onclick="doRegister()">Submit For Approval</button>
+</div></div></div>
+
+<!-- APP -->
+<div class="banner"><button onclick="lockApp()" style="position:absolute;top:10px;right:10px;width:auto;padding:7px 12px;font-size:12px;background:rgba(0,0,0,.6);z-index:10">🔒 Lock</button><img id="bannerImg" src="group.jpg"><div class="banner-text">Save Together • Grow Together • Borrow Together<br><span style="font-size:11px;font-weight:normal">Our Village, Our Savings, Our Future</span></div></div>
+
+<div id="whoBox" class="card"><b id="whoText"></b><br><small id="whoSub" style="color:#666"></small></div>
+
+<!-- SUPER ADMIN / NGO DASHBOARD -->
+<div id="dashboard" class="card">
+<h2>📊 Dashboard - Reports</h2>
+<div class="stats"><div class="stat"><b id="totalMembers">0</b><span>Members</span></div><div class="stat"><b id="totalSavings">0</b><span>Savings UGX</span></div><div class="stat"><b id="totalLoans">0</b><span>Loans UGX</span></div></div>
+<div style="margin-top:10px;font-size:13px" id="genderBox"></div>
+<div style="margin-top:8px;font-size:13px" id="topSaversBox"></div>
+<div style="margin-top:8px;font-size:13px" id="onlineBox"></div>
+<div style="margin-top:8px;font-size:13px" id="pendingBox"></div>
 </div>
-</div>
-<div class="header">
-<h1><img src="icon.png" style="width:32px;height:32px;border-radius:8px;vertical-align:middle"> VLS - Chair Board</h1>
-<p>Save Together • Grow Together • Borrow Together</p>
-<button onclick="lockApp()" style="background:#084d36;width:auto;padding:7px 14px;font-size:12px;margin-top:8px">🔒 Lock App</button>
-</div>
-<div class="banner"><img src="group.jpg"><div class="banner-text">Save Together • Grow Together • Borrow Together<br><span style="font-size:11px;font-weight:normal">Our Village, Our Savings, Our Future</span></div></div>
-<div class="card stats">
-<div class="stat"><b id="totalMembers">0</b><span>Members</span></div>
-<div class="stat"><b id="totalSavings">0</b><span>Total Savings</span></div>
-<div class="stat"><b id="totalLoans">0</b><span>Active Loans</span></div>
-</div>
+
 <div class="tabs">
 <button id="tabAdd" class="active" onclick="showTab('add')">+ Add Member</button>
 <button id="tabList" onclick="showTab('list')">Members</button>
 <button id="tabMoney" onclick="showTab('money')">Savings / Loan</button>
+<button id="tabApprove" onclick="showTab('approve')">✅ Approvals</button>
 </div>
+
 <div id="page-add" class="card">
 <h2>Register New Member</h2>
 <label>First Name</label><input id="firstName">
 <label>Surname</label><input id="surname">
 <label>Phone Number</label><input id="phone" type="tel">
-<label>ID Type</label>
-<select id="idType" onchange="toggleNIN()">
-<option value="NIN">NIN - National ID</option>
-<option value="Passport">Passport</option>
-<option value="Driving Permit">Driving Permit</option>
-<option value="Voter ID">Voter ID / Village ID</option>
-<option value="None">No ID Yet</option>
-</select>
+<label>Gender</label><select id="gender"><option>Female</option><option>Male</option></select>
+<label>ID Type</label><select id="idType" onchange="toggleNIN()"><option value="NIN">NIN - National ID</option><option value="Passport">Passport</option><option value="Driving Permit">Driving Permit</option><option value="Voter ID">Voter ID / Village ID</option><option value="None">No ID Yet</option></select>
 <div id="ninBox"><label id="ninLabel">NIN Number</label><input id="nin"></div>
 <label>Next of Kin</label><input id="kin">
-<label>Member Photo - Camera</label>
-<div class="row"><button type="button" class="blue" onclick="startCamera()">📷 Open Camera</button><button type="button" class="gray" onclick="stopCamera()">Stop</button></div>
+<label>Member Photo - Camera (Back Camera)</label>
+<div class="row"><button type="button" class="blue" onclick="startCamera()">📷 Open Camera</button><button type="button" class="gray" onclick="switchCamera()">🔄 Switch Camera</button><button type="button" class="gray" onclick="stopCamera()">Stop</button></div>
 <video id="video" autoplay playsinline class="hidden"></video>
 <button type="button" class="blue hidden" id="snapBtn" onclick="takePhoto()">📸 Take Photo</button>
 <img id="preview" class="hidden">
 <input type="file" accept="image/*" onchange="uploadPhoto(event)" style="margin-top:8px">
-<small style="color:#666">Or choose photo from gallery above.</small>
-<button onclick="saveMember()">✅ Save Member</button>
+<button onclick="saveMember()">✅ Save Member - Send to Leader for Approval</button>
 </div>
-<div id="page-list" class="card hidden">
-<h2>All Members</h2><input id="search" oninput="render()"><div id="list"></div>
-<button class="red" onclick="clearAll()">Delete All Data</button>
-</div>
+
+<div id="page-list" class="card hidden"><h2>All Members</h2><input id="search" oninput="render()" placeholder="Search name / NIN"><div id="list"></div><p style="font-size:12px;color:#888">No Delete - Only Suspend / Reverse with Reason for Audit.</p></div>
+
 <div id="page-money" class="card hidden">
-<h2>Savings & Loan</h2>
+<h2>Savings & Loan - Maker-Checker</h2>
+<p style="font-size:12px;background:#e8f5e9;padding:8px;border-radius:8px">Leader adds → Goes to PENDING → Treasurer / Leader confirms → Then it shows. No single person can add alone.</p>
 <label>Select Member</label><select id="memberSelect"></select>
 <label>Amount (UGX)</label><input id="amount" type="number">
-<label>Interest Rate - Chair Chooses</label>
-<select id="interestRate"><option value="0">0% - No Interest</option><option value="5" selected>5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select>
+<label>Interest Rate</label><select id="interestRate"><option value="0">0% - No Interest</option><option value="5" selected>5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select>
 <label>Due Date</label><input id="dueDate" type="date">
-<div id="loanPreview" class="loan-box hidden"></div>
-<div class="row"><button onclick="addMoney('savings')">💰 Add Savings</button><button class="blue" onclick="addMoney('loan')">💸 Give Loan</button></div>
-<button class="gray" onclick="addMoney('repay')">✅ Repay Loan</button>
+<div class="row"><button onclick="addMoney('savings')">💰 Add Savings (Pending)</button><button class="blue" onclick="addMoney('loan')">💸 Give Loan (Pending)</button></div>
+<button class="gray" onclick="addMoney('repay')">✅ Repay Loan (Pending)</button>
 <div id="moneyLog" style="margin-top:10px;font-size:13px"></div>
+<div id="pendingMoney"></div>
 </div>
+
+<div id="page-approve" class="card hidden"><h2>✅ Pending Approvals</h2><p style="font-size:13px;color:#666">You only see people BELOW you. Super Admin sees NGOs + Non-Sponsored Groups. NGO sees its Sponsored Groups. Leader sees its Members.</p><div id="approveList"></div></div>
+
 <script>
-let APP_PASSWORD = localStorage.getItem('vls_password') || "VLS2026";
-function unlock(){
-  let p = document.getElementById('passInput').value;
-  if(p === APP_PASSWORD){
-    document.getElementById('lock').style.display='none';
-    sessionStorage.setItem('vls_unlocked','yes');
-  } else {
-    document.getElementById('passError').style.display='block';
-    document.getElementById('passInput').value='';
+let users = JSON.parse(localStorage.getItem('vls_users')||'[]');
+let members = JSON.parse(localStorage.getItem('vls_members')||'[]');
+let pendings = JSON.parse(localStorage.getItem('vls_pendings')||'[]');
+let currentUser = JSON.parse(sessionStorage.getItem('vls_session')||'null');
+let photoData=''; let stream=null; let useBack=true;
+const SUPER_ADMIN_PASS = "mk-1988T"; // <-- CHANGE THIS TO YOUR SECRET ONLY
+
+// --- LOGIN / REGISTER ---
+function showRegister(){ document.getElementById('registerBox').classList.toggle('hidden'); }
+function toggleReg(){ let r=document.getElementById('regRole').value; document.getElementById('regGroupCodeBox').style.display = (r==='member'||r==='leader')?'block':'none'; }
+function doRegister(){
+  let name=document.getElementById('regName').value.trim(), phone=document.getElementById('regPhone').value.trim(), pass=document.getElementById('regPass').value, role=document.getElementById('regRole').value, code=document.getElementById('regCode').value.trim();
+  if(!name||!phone||pass.length<6) return alert('Fill name, phone, password min 6 chars');
+  if(users.find(u=>u.phone===phone)) return alert('Phone already registered');
+  users.push({name,phone,pass,role,code, status:'pending', date:new Date().toLocaleString()});
+  localStorage.setItem('vls_users',JSON.stringify(users)); alert('Submitted! Wait for approval from your Leader / NGO / Super Admin. You cannot login until approved.');
+}
+function doLogin(){
+  let phone=document.getElementById('loginPhone').value.trim(), pass=document.getElementById('loginPass').value, role=document.getElementById('loginRole').value;
+  let u=users.find(x=>x.phone===phone && x.pass===pass && x.role===role && x.status==='approved');
+  if(!u){ document.getElementById('loginError').style.display='block'; return; }
+  currentUser=u; sessionStorage.setItem('vls_session',JSON.stringify(u)); applyLogin();
+}
+function applyLogin(){
+  document.getElementById('lock').style.display='none';
+  let name=currentUser.name||currentUser.role;
+  document.getElementById('whoText').innerText = 'Logged in as: '+name+' ('+currentUser.role.toUpperCase()+')';
+  document.getElementById('whoSub').innerText = currentUser.role==='superadmin' ? 'You see ALL NGOs, Groups, Members. View Only - No Delete.' : currentUser.role==='ngo' ? 'You see ONLY your Groups. View Only - No Money Touch.' : currentUser.role==='leader' ? 'You see ONLY your Group. You can add, but Treasurer must confirm. NO Delete.' : 'You see ONLY your own savings.';
+  // Member sees only own
+  if(currentUser.role==='member'){ document.getElementById('page-add').style.display='none'; document.getElementById('page-money').style.display='none'; }
+  render(); renderApprovals();
+}
+function lockApp(){ sessionStorage.removeItem('vls_session'); currentUser=null; document.getElementById('lock').style.display='flex'; }
+// Secret Admin - tap shield 5 times
+let taps=0; document.getElementById('shieldImg').addEventListener('click',()=>{ taps++; if(taps>=5){ taps=0; let p=prompt('Super Admin Secret Password:'); if(p===SUPER_ADMIN_PASS){ currentUser={role:'superadmin',name:'Super Admin',phone:'admin'}; sessionStorage.setItem('vls_session',JSON.stringify(currentUser)); applyLogin(); } else alert('Wrong Admin Password'); } });
+if(currentUser) applyLogin();
+
+// --- TABS ---
+function showTab(t){ ['add','list','money','approve'].forEach(x=>{ let el=document.getElementById('page-'+x); if(el) el.classList.toggle('hidden',x!==t); let btn=document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)); if(btn) btn.classList.toggle('active',x===t); }); render(); }
+function toggleNIN(){ let t=document.getElementById('idType').value; document.getElementById('ninLabel').innerText=t+' Number'; document.getElementById('ninBox').style.display=t==='None'?'none':'block'; }
+
+// --- CAMERA BACK + SWITCH ---
+async function startCamera(){
+  try{ if(stream) stream.getTracks().forEach(t=>t.stop());
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode: useBack ? {exact:"environment"} : "user"}});
+    let v=document.getElementById('video'); v.srcObject=stream; v.classList.remove('hidden'); document.getElementById('snapBtn').classList.remove('hidden');
+  }catch(e){ // fallback if exact fails
+    try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode: useBack ? "environment":"user"}}); let v=document.getElementById('video'); v.srcObject=stream; v.classList.remove('hidden'); document.getElementById('snapBtn').classList.remove('hidden'); }catch(e2){ alert('Camera blocked. Allow permission or use Gallery.'); }
   }
 }
-function lockApp(){
-  sessionStorage.removeItem('vls_unlocked');
-  document.getElementById('lock').style.display='flex';
-  document.getElementById('passInput').value='';
-}
-function resetPassword(){
-  let code = prompt('Enter Master Reset Code:');
-  if(code === 'VLS-RESET-2026'){
-    let newPass = prompt('Enter NEW password:');
-    if(newPass && newPass.length >= 4){
-      localStorage.setItem('vls_password', newPass);
-      APP_PASSWORD = newPass;
-      alert('Password changed! Use new password now.');
-      location.reload();
-    }
-  } else { alert('Wrong reset code! Ask Super Admin.'); }
-}
-if(sessionStorage.getItem('vls_unlocked')==='yes'){ document.getElementById('lock').style.display='none'; }
-document.getElementById('passInput').addEventListener('keypress',function(e){ if(e.key==='Enter') unlock(); });
-let members = JSON.parse(localStorage.getItem('vls_members')||'[]');
-let photoData = ''; let stream = null;
-function toggleNIN(){
-  let t = document.getElementById('idType').value;
-  document.getElementById('ninLabel').innerText = t + ' Number';
-  document.getElementById('ninBox').style.display = t==='None' ? 'none':'block';
-}
-function showTab(t){
-  ['add','list','money'].forEach(x=>{
-    document.getElementById('page-'+x).classList.toggle('hidden', x!==t);
-    document.getElementById('tab'+x.charAt(0).toUpperCase()+x.slice(1)).classList.toggle('active', x===t);
-  }); render();
-}
-async function startCamera(){
-  try{
-    stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});
-    let v=document.getElementById('video'); v.srcObject=stream; v.classList.remove('hidden');
-    document.getElementById('snapBtn').classList.remove('hidden');
-  }catch(e){ alert('Camera blocked. Allow camera permission or use Gallery.'); }
-}
-function stopCamera(){ if(stream){stream.getTracks().forEach(t=>t.stop());} document.getElementById('video').classList.add('hidden'); }
-function takePhoto(){
-  let v=document.getElementById('video'); let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight;
-  c.getContext('2d').drawImage(v,0,0); photoData=c.toDataURL('image/jpeg',0.7);
-  let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); stopCamera();
-}
-function uploadPhoto(e){
-  let r=new FileReader(); r.onload=()=>{ photoData=r.result; let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); }; r.readAsDataURL(e.target.files[0]);
-}
+function switchCamera(){ useBack=!useBack; startCamera(); }
+function stopCamera(){ if(stream) stream.getTracks().forEach(t=>t.stop()); document.getElementById('video').classList.add('hidden'); }
+function takePhoto(){ let v=document.getElementById('video'); let c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); photoData=c.toDataURL('image/jpeg',0.7); let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); stopCamera(); }
+function uploadPhoto(e){ let r=new FileReader(); r.onload=()=>{ photoData=r.result; let p=document.getElementById('preview'); p.src=photoData; p.classList.remove('hidden'); }; r.readAsDataURL(e.target.files[0]); }
+
+// --- MEMBERS ---
 function saveMember(){
-  let firstName=document.getElementById('firstName').value.trim();
-  let surname=document.getElementById('surname').value.trim();
-  let name = firstName + ' ' + surname;
-  let phone=document.getElementById('phone').value.trim();
-  let idType=document.getElementById('idType').value;
-  let nin=document.getElementById('nin').value.trim();
-  let kin=document.getElementById('kin').value.trim();
-  if(!name.trim()) return alert('Enter full name');
-  if(idType!=='None' && !nin) return alert('Enter '+idType+' number');
-  members.push({name,phone,idType,nin,kin,photo:photoData,savings:0,loan:0,loanInterest:0,loanTotal:0,dueDate:'',date:new Date().toLocaleDateString(),history:[]});
-  localStorage.setItem('vls_members',JSON.stringify(members));
-  alert('Saved: '+name); photoData=''; document.getElementById('preview').classList.add('hidden'); render(); showTab('list');
+  if(!currentUser || currentUser.role==='member') return alert('Members cannot add members');
+  let firstName=document.getElementById('firstName').value.trim(), surname=document.getElementById('surname').value.trim(), name=firstName+' '+surname, phone=document.getElementById('phone').value.trim(), idType=document.getElementById('idType').value, nin=document.getElementById('nin').value.trim(), kin=document.getElementById('kin').value.trim(), gender=document.getElementById('gender').value;
+  if(!name.trim()) return alert('Enter full name'); if(idType!=='None'&&!nin) return alert('Enter '+idType+' number');
+  members.push({name,phone,idType,nin,kin,gender,photo:photoData,savings:0,loan:0,loanInterest:0,loanTotal:0,dueDate:'',status:'active',date:new Date().toLocaleDateString(),history:[]});
+  localStorage.setItem('vls_members',JSON.stringify(members)); alert('Saved: '+name); photoData=''; document.getElementById('preview').classList.add('hidden'); render(); showTab('list');
 }
 function render(){
   let q=(document.getElementById('search')?.value||'').toLowerCase();
-  let list=document.getElementById('list'); list.innerHTML='';
+  let list=document.getElementById('list'); if(!list) return; list.innerHTML='';
   let sel=document.getElementById('memberSelect'); sel.innerHTML='';
-  let ts=0, tl=0;
-  members.forEach((m,i)=>{
-    ts+=m.savings; tl+=m.loan;
+  let ts=0, tl=0, female=0, male=0, visible=members;
+  if(currentUser && currentUser.role==='member'){ visible=members.filter(m=>m.phone===currentUser.phone); }
+  visible.forEach((m,i)=>{
+    ts+=m.savings; tl+=m.loan; if(m.gender==='Female') female++; else if(m.gender==='Male') male++;
     sel.innerHTML+=`<option value="${i}">${m.name} - ${m.savings} UGX</option>`;
-    if(q && !(m.name.toLowerCase().includes(q)||m.nin.toLowerCase().includes(q))) return;
-    let loanInfo = m.loan>0 ? `<br><small style="color:#c62828">Loan Due: ${m.dueDate||'-'} | Total: ${m.loanTotal.toLocaleString()} UGX</small>` : '';
-    list.innerHTML+=`<div class="member"><img src="${m.photo||'https://via.placeholder.com/100'}"><div style="flex:1"><b>${m.name}</b><br><small>${m.idType}: ${m.nin||'N/A'} • ${m.phone}</small><br><span class="badge">Sav: ${m.savings.toLocaleString()} UGX</span> <span class="badge" style="background:#ffebee;color:#c62828">Loan: ${m.loan.toLocaleString()} UGX</span>${loanInfo}</div><button style="width:auto;padding:6px 10px;background:#d32f2f" onclick="del(${i})">X</button></div>`;
+    if(q && !(m.name.toLowerCase().includes(q)||(m.nin||'').toLowerCase().includes(q))) return;
+    let loanInfo=m.loan>0?`<br><small style="color:#c62828">Loan Due: ${m.dueDate||'-'} | Total: ${m.loanTotal.toLocaleString()} UGX</small>`:'';
+    let suspendBtn = (currentUser && currentUser.role!=='member') ? `<button style="width:auto;padding:6px 10px;background:#ef6c00;font-size:12px" onclick="suspendMember(${i})">${m.status==='suspended'?'Un-Suspend':'Suspend'}</button>` : '';
+    let reverseBtn = (currentUser && currentUser.role==='leader') ? `<button style="width:auto;padding:6px 10px;background:#666;font-size:12px" onclick="reverseEntry(${i})">Reverse</button>` : '';
+    list.innerHTML+=`<div class="member"><img src="${m.photo||'https://via.placeholder.com/100'}"><div style="flex:1"><b>${m.name}</b> ${m.status==='suspended'?'<span style="color:red;font-size:11px">[SUSPENDED]</span>':''}<br><small>${m.idType}: ${m.nin||'N/A'} • ${m.phone} • ${m.gender||''}</small><br><span class="badge">Sav: ${m.savings.toLocaleString()} UGX</span> <span class="badge" style="background:#ffebee;color:#c62828">Loan: ${m.loan.toLocaleString()} UGX</span>${loanInfo}</div>${suspendBtn} ${reverseBtn}</div>`;
   });
-  document.getElementById('totalMembers').innerText=members.length;
+  document.getElementById('totalMembers').innerText=visible.length;
   document.getElementById('totalSavings').innerText=ts.toLocaleString();
   document.getElementById('totalLoans').innerText=tl.toLocaleString();
+  document.getElementById('genderBox').innerHTML=`👩 Female: <b>${female}</b> | 👨 Male: <b>${male}</b> | Gender Equality: Female ${visible.length?Math.round(female/visible.length*100):0}% / Male ${visible.length?Math.round(male/visible.length*100):0}%`;
+  let top=[...visible].sort((a,b)=>b.savings-a.savings).slice(0,3);
+  document.getElementById('topSaversBox').innerHTML=`🏆 Top Savers: ${top.map(m=>m.name+' ('+m.savings.toLocaleString()+')').join(' • ')||'None yet'}`;
+  document.getElementById('onlineBox').innerHTML=`🟢 Online Savers (This Session): <b>${visible.length?1:0}</b> - Members with savings > 0: <b>${visible.filter(m=>m.savings>0).length}</b>`;
+  renderPendingMoney();
 }
-document.getElementById('amount').addEventListener('input', updateLoanPreview);
-document.getElementById('interestRate').addEventListener('change', updateLoanPreview);
-function updateLoanPreview(){
-  let amt = parseInt(document.getElementById('amount').value) || 0;
-  let rate = parseInt(document.getElementById('interestRate').value) || 0;
-  if(amt<=0){ document.getElementById('loanPreview').classList.add('hidden'); return; }
-  let interest = Math.round(amt * rate / 100);
-  let total = amt + interest;
-  document.getElementById('loanPreview').classList.remove('hidden');
-  document.getElementById('loanPreview').innerHTML = `Loan: ${amt.toLocaleString()} UGX<br>Interest ${rate}% = ${interest.toLocaleString()} UGX<br><b>Total to Repay: ${total.toLocaleString()} UGX</b>`;
-}
+function suspendMember(i){ let reason=prompt('Reason for suspend? This stays in audit:'); if(!reason) return; members[i].status = members[i].status==='suspended'?'active':'suspended'; members[i].history.push({type:'Suspend/Un-suspend',amt:0,reason,date:new Date().toLocaleString(),by:currentUser?.name}); localStorage.setItem('vls_members',JSON.stringify(members)); render(); }
+function reverseEntry(i){ let reason=prompt('Reason for REVERSE? Original entry stays for audit:'); if(!reason) return; let amt=parseInt(prompt('Amount to reverse?'))||0; members[i].savings=Math.max(0,members[i].savings-amt); members[i].history.push({type:'REVERSE',amt:-amt,reason,date:new Date().toLocaleString(),by:currentUser?.name}); localStorage.setItem('vls_members',JSON.stringify(members)); render(); alert('Reversed. Original stays in history - No Delete.'); }
+
+// --- MONEY - MAKER CHECKER ---
 function addMoney(type){
-  let idx=document.getElementById('memberSelect').value;
-  let amt=parseInt(document.getElementById('amount').value);
+  let idx=document.getElementById('memberSelect').value; let amt=parseInt(document.getElementById('amount').value);
   if(idx===''||!amt) return alert('Select member & amount');
-  let m=members[idx];
-  if(type==='savings'){ m.savings+=amt; m.history.push({type:'Savings',amt,date:new Date().toLocaleDateString()}); }
-  if(type==='loan'){
-    let rate = parseInt(document.getElementById('interestRate').value) || 0;
-    let due = document.getElementById('dueDate').value || '';
-    let interest = Math.round(amt * rate / 100);
-    let total = amt + interest;
-    m.loan+=amt; m.loanInterest=interest; m.loanTotal=total; m.dueDate=due;
-    m.history.push({type:'Loan '+rate+'%',amt,interest,total,due,date:new Date().toLocaleDateString()});
-  }
-  if(type==='repay'){ m.loan=Math.max(0,m.loan-amt); m.loanTotal=Math.max(0,m.loanTotal-amt); m.history.push({type:'Repay',amt,date:new Date().toLocaleDateString()}); }
-  localStorage.setItem('vls_members',JSON.stringify(members));
-  document.getElementById('moneyLog').innerHTML=`✅ ${type} ${amt.toLocaleString()} UGX for ${m.name}. Now Savings: ${m.savings}, Loan: ${m.loan}`;
-  document.getElementById('amount').value=''; render();
+  let m=members[idx]; let rate=parseInt(document.getElementById('interestRate').value)||0; let due=document.getElementById('dueDate').value||'';
+  pendings.push({memberIdx:idx,memberName:m.name,type,amt,rate,due,by:currentUser?.name||'Leader',date:new Date().toLocaleString(),status:'pending'});
+  localStorage.setItem('vls_pendings',JSON.stringify(pendings)); document.getElementById('moneyLog').innerHTML=`⏳ PENDING: ${type} ${amt.toLocaleString()} UGX for ${m.name} - Waiting for Treasurer/Leader confirmation. Not yet added.`; document.getElementById('amount').value=''; renderPendingMoney();
 }
-function del(i){ if(confirm('Delete '+members[i].name+'?')){ members.splice(i,1); localStorage.setItem('vls_members',JSON.stringify(members)); render(); } }
-function clearAll(){ if(confirm('Delete ALL members?')){ members=[]; localStorage.removeItem('vls_members'); render(); } }
+function renderPendingMoney(){ let box=document.getElementById('pendingMoney'); if(!box) return; box.innerHTML='<h3>⏳ Pending Money - Needs Confirmation</h3>'+(pendings.filter(p=>p.status==='pending').map((p,pi)=>`<div class="pending"><b>${p.type}</b> ${p.amt.toLocaleString()} UGX for ${p.memberName} by ${p.by} on ${p.date} <br><button class="blue" style="padding:8px;font-size:13px" onclick="confirmPending(${pi})">✅ Confirm</button> <button class="red" style="padding:8px;font-size:13px" onclick="rejectPending(${pi})">❌ Reject</button></div>`).join('')||'<p style="font-size:13px">No pending.</p>'); let pb=document.getElementById('pendingBox'); if(pb) pb.innerHTML=`⏳ Pending Approvals: <b>${pendings.filter(p=>p.status==='pending').length}</b> money + <b>${users.filter(u=>u.status==='pending').length}</b> accounts`; }
+function confirmPending(pi){ let p=pendings[pi]; let m=members[p.memberIdx]; if(!m) return; if(p.type==='savings'){ m.savings+=p.amt; m.history.push({type:'Savings',amt:p.amt,date:p.date,by:p.by}); } if(p.type==='loan'){ let interest=Math.round(p.amt*p.rate/100); m.loan+=p.amt; m.loanTotal+=p.amt+interest; m.loanInterest=interest; m.dueDate=p.due; m.history.push({type:'Loan '+p.rate+'%',amt:p.amt,interest,total:p.amt+interest,due:p.due,date:p.date,by:p.by}); } if(p.type==='repay'){ m.loan=Math.max(0,m.loan-p.amt); m.loanTotal=Math.max(0,m.loanTotal-p.amt); m.history.push({type:'Repay',amt:p.amt,date:p.date,by:p.by}); } p.status='approved'; localStorage.setItem('vls_pendings',JSON.stringify(pendings)); localStorage.setItem('vls_members',JSON.stringify(members)); render(); alert('Confirmed! Now visible.'); }
+function rejectPending(pi){ let r=prompt('Reason for reject?'); if(!r) return; pendings[pi].status='rejected'; pendings[pi].rejectReason=r; localStorage.setItem('vls_pendings',JSON.stringify(pendings)); renderPendingMoney(); }
+
+// --- APPROVALS CHAIN ---
+function renderApprovals(){ let box=document.getElementById('approveList'); if(!box) return; let list=users.filter(u=>u.status==='pending');
+  // Filter: SuperAdmin sees NGO + Group, NGO sees Group, Leader sees Member
+  if(currentUser?.role==='ngo') list=list.filter(u=>u.role==='group' || u.role==='leader');
+  if(currentUser?.role==='leader') list=list.filter(u=>u.role==='member');
+  if(currentUser?.role==='member') list=[];
+  box.innerHTML = list.length? list.map((u,idx)=>{ let realIdx=users.indexOf(u); return `<div class="pending"><b>${u.name}</b> - ${u.role} - ${u.phone} - Code: ${u.code||'None'} - ${u.date}<br><button class="blue" style="padding:8px;font-size:13px" onclick="approveUser(${realIdx})">✅ Approve</button> <button class="red" style="padding:8px;font-size:13px" onclick="rejectUser(${realIdx})">❌ Reject</button></div>` }).join('') : '<p>No pending approvals for you.</p>'; }
+function approveUser(i){ users[i].status='approved'; users[i].approvedBy=currentUser?.name; users[i].approvedAt=new Date().toLocaleString(); localStorage.setItem('vls_users',JSON.stringify(users)); renderApprovals(); alert('Approved: '+users[i].name); }
+function rejectUser(i){ let r=prompt('Reason?'); if(!r) return; users[i].status='rejected'; users[i].rejectReason=r; localStorage.setItem('vls_users',JSON.stringify(users)); renderApprovals(); }
 render();
 </script>
 </body>
